@@ -5,6 +5,10 @@ The site shows masterpieces from the open collections of three museums, grouped
 by dynasty. Each work page has:
 
 - the image, with handscrolls unrolling from right to left as real ones do;
+- for a handscroll, its **parts in the order it is unrolled**: frontispiece, the work
+  itself stretch by stretch, the colophons after it. Step through them and the scroll
+  moves to each part and frames it; drag the scroll and the notes follow; Read aloud
+  goes through them one by one, moving the scroll as it reads;
 - a short **introduction** and **things to look for**, drafted with AI help, every
   sentence citing its sources and checked against them, and labelled as not yet
   reviewed by a curator;
@@ -57,11 +61,12 @@ ours and is never overwritten by an import:
 | --- | --- |
 | `intro`, `look_for` | lists of statements: `zh`, `en` and `sources` (the keys of the sources that support it) |
 | `views` | what named critics and historians said: `who`, `about`, the paraphrase (`zh`, `en`), an optional short `quote`, and `sources` |
+| `sections` | a handscroll's parts, right to left: a sourced `title`, sourced `text` statements, and `at`, where the part lies as `[start, end]` in percent of the image's width from its right-hand end. A part the photograph leaves out has no `at` |
 | `sources` | each source by key: `kind` (`museum`, `museum_essay`, `inscription`, `scholarship`, `encyclopedia`), `title`, `url`, `accessed`. Built in: `museum` (the work's own record) and `image` (visible in the image) |
-| `checked` | `on`: the date every statement was last checked against its sources |
+| `checked` | `on`: the date every statement was last checked against its sources; `sections_on`: the same for the scroll's parts, when they were checked later |
 | `alt` | the image description (`zh` and `en`) |
 | `overrides` | corrections or translations of museum fields (`title`, `artist`, `date`, `period`, `year`, …) |
-| `image_choice` | which image to use: `canvas` (a Taipei image label), `region` (`pct:x,y,w,h`), `crop`, or `keep: true`; `thumb_at` centres a wide thumbnail (percent from the left) |
+| `image_choice` | which image to use: `canvas` (a Taipei image label), `region` (`pct:x,y,w,h`), `crop`, or `keep: true`; `thumb_at` centres a wide thumbnail (percent from the left); `joined_from` lists the section photographs a joined image was made from |
 | `status` | `ai_draft` until a person has reviewed the text |
 
 **Every statement must cite a source, and the text must be marked as checked.**
@@ -71,6 +76,18 @@ sentence links to its numbered source.
 
 The site picks up changes without a restart. `make collection` warns about any work
 that still lacks an introduction or image description in either language.
+
+Some Taipei scrolls are photographed only in overlapping sections. `scripts/stitch_scroll.py`
+joins those photographs (through the museum's IIIF service) into one image of the whole
+scroll, keeps it with a note saying it was joined here, and records the photographs used.
+The Cold Food Observance and Huaisu's Autobiography were made this way:
+
+```sh
+python scripts/stitch_scroll.py npm-14714 PBO,PBN,…,PAV --thumb-at 77
+python scripts/stitch_scroll.py npm-14901 PBP,PBO,…,PAA --height 660 --max-side 26000 --thumb-at 55
+```
+
+(the full lists of photographs are in each work's `image_choice.joined_from`).
 
 ## Check it
 
@@ -82,7 +99,8 @@ make hooks    # run `make fast` before every git commit
 
 The browser tests use the Google Chrome already installed on this Mac. They run the
 axe checker on every page, check that nothing scrolls sideways on a phone, that
-handscrolls open at their right-hand end, and drive Read aloud with a stand-in voice.
+handscrolls open at their right-hand end, step through a scroll's parts and drag it,
+and drive Read aloud with a stand-in voice.
 The importer tests run offline against saved copies of real museum responses in
 `tests/fixtures/`. GitHub Actions runs `make check` on every push.
 

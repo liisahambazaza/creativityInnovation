@@ -141,6 +141,14 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-25"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/3?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "alt": {
@@ -159,11 +167,416 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
-      }
+      },
+      "sections_on": "2026-11-30"
     },
     "image_choice": {
       "thumb_at": 74,
       "note": ""
-    }
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "卷首：乾隆皇帝的《颜真卿祭姪文藁记》（1786年）",
+          "en": "Frontispiece: the Qianlong emperor's essay on the draft, 1786",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "卷子最外端盖着乾隆皇帝的两方大印：“八徵耄念之宝”和“太上皇帝之宝”。",
+            "en": "At the outer end are two large seals of the Qianlong emperor, 八徵耄念之寶 and 太上皇帝之寶.",
+            "sources": [
+              "colophons",
+              "image"
+            ]
+          },
+          {
+            "zh": "黄纸上是他1786年写的长篇题记。他说内府所藏颜真卿真迹共有四件，另一件《争座位帖》像是赝品。",
+            "en": "On the yellow paper is his essay of 1786. It says the palace held four genuine works by Yan, and that another, the Zhengzuowei tie, looked like a forgery.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他认为这篇文稿把端庄和流丽合而为一，又出于无心；也感叹颜家一门舍身尽节，当时的君主却好像不知道。",
+            "en": "He judged that this draft unites the dignified and the flowing, and was written with no thought of effect; and he lamented that a whole family gave their lives while their ruler seemed not to know.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          17.1
+        ]
+      },
+      {
+        "title": {
+          "zh": "前隔水：题签",
+          "en": "Front mounting strip: the title label",
+          "sources": [
+            "colophons",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "一条小题签写着“颜鲁公书祭姪帖”，即颜鲁公所写的祭姪帖；旁边的大印“五福五代堂古稀天子宝”也是乾隆的。",
+            "en": "A slip reads 顏魯公書祭姪帖, the requiem for his nephew written by Yan, Duke of Lu; the large seal beside it, 五福五代堂古稀天子寶, is another of Qianlong's.",
+            "sources": [
+              "colophons",
+              "museum",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          17.1,
+          19.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "文稿开篇：758年",
+          "en": "The draft begins: 758",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "文稿从右边第一行的年月写起：乾元元年，即758年。",
+            "en": "It opens on the right with the date: the first year of the Qianyuan reign, 758.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          },
+          {
+            "zh": "全篇用一支略秃的笔写成，笔法圆健，像流转的篆书。",
+            "en": "He wrote it all with one slightly worn brush, in round, strong strokes like flowing seal script.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "墨干了才再蘸，所以墨色黑灰浓枯，变化很多，但前后一气呵成。",
+            "en": "He dipped the brush again only when the ink ran dry, so the ink shifts between black and grey, heavy and dry, yet the whole runs in a single breath.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          19.5,
+          27.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "“父陷子死，巢倾卵覆”",
+          "en": "'The father fell, the son died'",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "这里写到常山城破：“贼臣不救，孤城围逼，父陷子死，巢倾卵覆。”",
+            "en": "Here he writes of the fall of Changshan: 'The traitorous official sent no help; the lone city was besieged; the father fell and the son died; the nest was overturned and the eggs were broken.'",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          },
+          {
+            "zh": "事后颜真卿派侄子颜泉明去善后，只找到颜杲卿的一只脚和颜季明的头骨。",
+            "en": "Afterwards Yan sent his nephew Yan Quanming to see to the dead. He found only one of Gaoqing's feet and Jiming's skull.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "涂改的地方，看得出他写作时情绪的起伏。",
+            "en": "The crossings-out show his feelings rising and falling as he wrote.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          27.0,
+          30.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "结尾：“呜呼哀哉”",
+          "en": "The end: 'Alas, alas'",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "写到“呜呼哀哉”时，哀痛到了极点，字也变成了狂草。",
+            "en": "As he reaches 'Alas, alas' (嗚呼哀哉), his grief is at its height and the writing turns into wild cursive.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          30.0,
+          32.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "后隔水：一行小注",
+          "en": "Back mounting strip: a word count",
+          "sources": [
+            "colophons",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "一行小字统计了文稿的字数：共二百三十四字，另有涂抹三十四字，合计二百六十八字。",
+            "en": "A line of small characters counts the words: 234, plus 34 crossed out, 268 in all.",
+            "sources": [
+              "colophons",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          32.8,
+          35.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "张晏的两段题跋（1301年、1303年）",
+          "en": "Zhang Yan's two colophons, 1301 and 1303",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "张晏说，1301年他在鲜于家得到此卷，众人一起观看，认为是世上颜书第一。",
+            "en": "Zhang Yan writes that in 1301 he obtained the scroll from the Xianyu family, and that everyone who gathered to see it judged it the finest of Yan's calligraphy in the world.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1303年他又写道：诰身不如书简，书简不如起草，因为起草出于无心，心手两忘，真正的妙处就在这里。",
+            "en": "In 1303 he added that an official patent is not as good as a letter, and a letter not as good as a draft: a draft comes from no intention at all, mind and hand both forgotten, and that is where its true wonder lies.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他还说，此卷曾入宣和内府，“岁”字旁边仍有“天水圆印”的痕迹。",
+            "en": "He notes that it was once in the Xuanhe palace collection, and that beside the character 歲 a trace of the round Tianshui seal survives.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          35.3,
+          45.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "乾隆的题诗（丁未年，1787年）",
+          "en": "Qianlong's poem, spring 1787",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "诗的最后两句是：“独恨尔时作君者，深宫歌舞自寻欢。”",
+            "en": "It ends: 'I only resent the one who was ruler then, seeking his pleasure in song and dance deep in the palace.'",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          45.0,
+          46.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "鲜于枢的题跋（1288年）",
+          "en": "Xianyu Shu's colophon, 1288",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "鲜于枢记下，《宣和书谱》著录宋内府所藏颜书二十八件，这是其中之一，宣和、政和小玺和天水圆印仍隐约可见。",
+            "en": "Xianyu Shu notes that the Xuanhe catalogue of calligraphy lists twenty-eight works by Yan in the Song palace, this among them, and that faint traces of the palace's small Xuanhe and Zhenghe seals and its round Tianshui seal remain.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他用几件古书法从东郓的曹彦礼那里换来此卷，到杭州重新装裱。",
+            "en": "He got it by trading several pieces of old calligraphy with Cao Yanli of Dongyun, and had it remounted in Hangzhou.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          46.0,
+          51.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "三位观者的落款",
+          "en": "Three viewers sign their names",
+          "sources": [
+            "colophons",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "周密自称“山东伧父”，在玉琴轩观看；钱唐的屠约同观；南昌僧人德一也看过。",
+            "en": "Zhou Mi, calling himself 'a rustic from Shandong', viewed it at the Jade Zither Studio; Tu Yue of Qiantang looked with him; and the monk Deyi of Nanchang saw it too.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          53.4,
+          55.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "鲜于枢：“天下行书第二”（1286年）",
+          "en": "Xianyu Shu: 'the second running script under heaven', 1286",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "这段短跋称此稿为“天下行书第二，余家法书第一”。",
+            "en": "This short note calls the draft 'the second running script under heaven, the first piece of calligraphy in my family's collection'.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他的两段跋记的得卷年份不一样：这里说1282年春得于曹大本彦礼，前面1288年那段则说是至元癸未年（1283年）换来的。",
+            "en": "His two notes disagree about when he got it: this one says spring 1282, from Cao Dabin Yanli; the 1288 note says the guiwei year of Zhiyuan, 1283.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          56.6,
+          58.4
+        ]
+      },
+      {
+        "title": {
+          "zh": "王顼龄、王图炳（1724年）",
+          "en": "Wang Xuling and Wang Tubing, 1724",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "王顼龄八十三岁时得到此卷，是侄子彤文送给他的；他从前在徐乾学家见过它，这时嘱咐子孙世世珍藏。",
+            "en": "Wang Xuling received the scroll at eighty-three, a gift from his nephew Tongwen. He had seen it before at Xu Qianxue's house, and now told his descendants to treasure it for generations.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "同年，华亭的王图炳也观看了此卷。",
+            "en": "The same year Wang Tubing of Huating viewed it.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          67.8,
+          76.6
+        ]
+      },
+      {
+        "title": {
+          "zh": "徐乾学的长跋（1694年）",
+          "en": "Xu Qianxue's long colophon, 1694",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "徐乾学说他出高价买下此卷，称颜真卿的书法为唐代之冠，这篇草稿又是颜书第一。",
+            "en": "Xu Qianxue says he paid a high price for the scroll. He calls Yan's calligraphy the crown of the Tang, and this draft the first among Yan's works.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他对照史书考证文中的事：叛军把刀架在季明脖子上，逼颜杲卿投降，杲卿不答，季明就和卢逖一起被杀。",
+            "en": "He checks the draft against the histories: the rebels held a blade to Jiming's neck to make Gaoqing surrender; Gaoqing did not answer, and they killed Jiming along with Lu Di.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          76.6,
+          93.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "王顼龄的第二段跋：九百六十七年",
+          "en": "Wang Xuling's second note: 967 years",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "他算出从758年到1724年已经九百六十七年，感叹若非有神物护持，纸墨怎能历经兵火而完好如初。",
+            "en": "He counts 967 years from 758 to 1724, and wonders how paper and ink could have come through so many wars intact unless something divine was guarding them.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          93.3,
+          96.4
+        ]
+      }
+    ]
   }
 }

@@ -6,7 +6,7 @@
     "dep": "P",
     "object_number": "故畫001011N000000000",
     "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/909?dep=P",
-    "accessed": "2026-11-24",
+    "accessed": "2026-11-30",
     "image": "K2A001011N000000000SDAAA"
   },
   "category": "painting",
@@ -39,7 +39,7 @@
   },
   "image": {
     "src": "img/works/npm-909.jpg",
-    "width": 2041,
+    "width": 10467,
     "height": 574,
     "thumb": "img/works/npm-909-thumb.jpg"
   },
@@ -102,8 +102,8 @@
       }
     ],
     "alt": {
-      "zh": "一幅横长的设色手卷：平坦的水泽边有树木和茅屋，右边是一座尖尖的青绿山峰，左边是一座低矮的圆山。",
-      "en": "A wide handscroll in soft colour: flat marshland with trees and cottages, a pointed blue-green peak on the right and a low, rounded hill on the left."
+      "zh": "一幅长手卷：开头是乾隆皇帝题写的大字“鹊华秋色”；接着是赵孟頫的设色山水，右边是尖峭的华不注山，左边是圆浑的鹊山，中间有树木、房舍和水泽，画上写满了乾隆的题诗；后面是一长串元明清的题跋。",
+      "en": "A long handscroll: the Qianlong emperor's large characters 鵲華秋色 at the start; then Zhao Mengfu's landscape in colour, the sharp Mount Hua on the right and the rounded Mount Qiao on the left, with trees, houses and marshes between and Qianlong's poems written across the sky; then a long run of colophons from the Yuan to the Qing."
     },
     "overrides": {
       "artist": {
@@ -117,8 +117,8 @@
       }
     },
     "image_choice": {
-      "region": "pct:57.5,0,19.5,100",
-      "note": "The painting only; the museum image is the whole scroll, with later inscriptions."
+      "thumb_at": 68,
+      "note": ""
     },
     "status": "ai_draft",
     "views": [
@@ -158,6 +158,14 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-24"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/909?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "checked": {
@@ -165,7 +173,350 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "引首：乾隆题“鹊华秋色”",
+          "en": "Frontispiece: Qianlong's title, 鵲華秋色",
+          "sources": [
+            "colophons",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "乾隆皇帝用四个大字写下画名“鹊华秋色”，落款“乾隆御笔”。",
+            "en": "The Qianlong emperor wrote the title in four large characters, 鵲華秋色, Autumn Colours on the Qiao and Hua Mountains, signed 'by the emperor's own brush'.",
+            "sources": [
+              "colophons",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          23.7
+        ]
+      },
+      {
+        "title": {
+          "zh": "华不注山",
+          "en": "Mount Huabuzhu",
+          "sources": [
+            "colophons",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "赵孟頫在题字中说，齐地的山川以华不注最有名，见于《左传》，形状又峻峭特立。",
+            "en": "Zhao's inscription says that of the mountains of Qi, Huabuzhu is the best known, mentioned in the Zuo zhuan, and steep and standing alone.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "这里尖峭的蓝色山峰就是华不注，乾隆在山旁题了一首咏华不注的诗。",
+            "en": "It is the sharp blue peak here, and Qianlong wrote a poem about it in the sky beside it.",
+            "sources": [
+              "fun",
+              "colophons",
+              "image"
+            ]
+          },
+          {
+            "zh": "画上其他几段长题也是乾隆写的，其中一段说此画久藏内府，1748年春他东巡齐州，眼前的山色宛如画中。",
+            "en": "The other long inscriptions on the painting are Qianlong's too; one says the painting had long been in the palace, and that when he toured east to Qizhou in spring 1748, the real mountains looked just like the picture.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          23.7,
+          33.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "鹊山与赵孟頫的题字（1295年）",
+          "en": "Mount Qiao and Zhao Mengfu's inscription, 1295",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "左边圆浑的就是鹊山，山下有树木、房舍和水泽。",
+            "en": "The rounded mountain on the left is Mount Qiao, with trees, houses and marshes below.",
+            "sources": [
+              "fun",
+              "image"
+            ]
+          },
+          {
+            "zh": "赵孟頫写道：周密（公谨）是齐人；他在齐州做官，回来后为周密讲齐地的山川，于是画了此图，“其东则鹊山也”，题名《鹊华秋色》。",
+            "en": "Zhao writes that Zhou Mi (Gongjin) was a man of Qi; having served in Qi, he came home and told Zhou about its mountains and rivers, and painted this for him, 'with Mount Qiao to the east', naming it Autumn Colours on the Qiao and Hua Mountains.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1748年乾隆到当地考察后指出，鹊山其实在华不注的西边，怀疑是赵孟頫一时笔误。",
+            "en": "After seeing the place in 1748, Qianlong noted that Mount Qiao in fact lies west of Huabuzhu, and wondered whether Zhao's brush had slipped.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          33.0,
+          41.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "隔水：董其昌的题跋（1602年）",
+          "en": "Mounting strip: Dong Qichang's colophon, 1602",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "董其昌说，他二十年前在嘉兴项家见过此图，认为是赵孟頫一生最得意的作品。",
+            "en": "Dong Qichang says he had seen the picture twenty years before at the Xiang family's in Jiaxing, and thought it the most satisfying work of Zhao's life.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "这一年冬至，项晦伯乘小船来访，带来此卷，托他收藏在戏鸿阁。",
+            "en": "That winter solstice Xiang Huibo came to see him by boat, bringing the scroll, and left it in his keeping at the Xihong Pavilion.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          41.5,
+          43.6
+        ]
+      },
+      {
+        "title": {
+          "zh": "杨载的题跋（1297年）",
+          "en": "Yang Zai's colophon, 1297",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "杨载说，王羲之和王维是千古书画的绝顶，《兰亭序》和《辋川图》是他们最得意的作品；赵孟頫兼有二人之美，这幅画就是他的《兰亭》、他的《辋川》。",
+            "en": "Yang Zai says Wang Xizhi and Wang Wei are the summits of calligraphy and painting, the Orchid Pavilion Preface and the Wangchuan picture their most satisfying works; Zhao combines the two, and this picture is his Orchid Pavilion, his Wangchuan.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          43.6,
+          51.4
+        ]
+      },
+      {
+        "title": {
+          "zh": "范德机的题跋（1329年）",
+          "en": "Fan Deji's colophon, 1329",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "他说赵孟頫“书法晋，画师唐，为一代之冠”，而此卷胜过他的其他作品。",
+            "en": "He says Zhao's calligraphy follows the Jin and his painting the Tang, the finest of his age, and that this scroll surpasses his other works.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          51.6,
+          55.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "董其昌再题（1605年、1629年）",
+          "en": "Dong Qichang again, 1605 and 1629",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "1605年他写道：此图兼有王维和董源两家画法，“有唐人之致，去其纤；有北宋之雄，去其犷”。",
+            "en": "In 1605 he wrote that the picture combines the methods of Wang Wei and Dong Yuan, with 'the refinement of the Tang without its fussiness, the strength of the Northern Song without its coarseness'.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1629年他又在金阊的船上再次看到此卷。",
+            "en": "In 1629 he saw it again, on a boat at Jinchang.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          55.0,
+          59.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "钱溥抄录虞集的赞语（1446年）",
+          "en": "Yu Ji's praise, copied by Qian Pu, 1446",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "虞集在1344年写道：赵孟頫早年的戏墨深得物外山水的笔意，一木一石都与众不同，百世之后可作一代规式。",
+            "en": "Yu Ji wrote in 1344 that Zhao's early playful ink caught the spirit of landscape beyond the world of things; every tree and rock differs from others', a model for generations to come.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1446年，翰林钱溥应朋友徐尚宾之请，把这段话抄录在此卷中。",
+            "en": "In 1446 the Hanlin scholar Qian Pu copied it into this scroll at the request of his friend Xu Shangbin.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          59.8,
+          66.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "乾隆的长诗（1749年）",
+          "en": "Qianlong's long poem, 1749",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "他回忆1748年东巡时命人驿送此卷来对照：“真形在前神焕发，树姿石态皆相符。”",
+            "en": "He recalls that on his eastern tour of 1748 he had the scroll sent by courier to compare: 'the true forms before me, the spirit shone out; the trees and rocks all matched'.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "旁边的短跋说明他新刻了一方“石渠继鉴”印，用来标记已入《石渠宝笈》而又续题的作品。",
+            "en": "A note beside it explains a new seal, 石渠繼鑑, for works already in the palace catalogue on which he wrote again.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          66.5,
+          69.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "张伯雨的诗，董其昌抄录（1630年）",
+          "en": "Zhang Boyu's poem, copied by Dong Qichang, 1630",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "诗中写周密南来寄食，梦想齐东故乡，赵孟頫为他画下家乡的山：“鹊华秋色翠可食，耕稼陶渔在其下。”",
+            "en": "The poem tells how Zhou Mi came south to live and dreamed of his homeland in Qi, and how Zhao painted its mountains for him: 'The autumn green of Qiao and Hua looks good enough to eat; farming, pottery and fishing go on below.'",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "董其昌说，这首诗见于张伯雨的诗集，惠生请他抄录，以接续杨载、范德机两位诗人的题跋。",
+            "en": "Dong notes that the poem is in Zhang Boyu's collected poems, and that Huisheng asked him to copy it here, to follow the colophons of the poets Yang and Fan.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          70.2,
+          78.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "董其昌：湖州一派",
+          "en": "Dong Qichang: the Huzhou school",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "他说周密在南宋末以博雅著称，赵孟頫跟随他，得以见闻唐宋的风流；“湖州一派，真画学所宗也”。",
+            "en": "He writes that Zhou Mi was known in the late Song for his learning, and that by following him Zhao came to know the refinements of the Tang and Song: 'the Huzhou school is truly what painting should take as its model'.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          78.6,
+          84.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "吴景运与曹溶",
+          "en": "Wu Jingyun and Cao Rong",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "吴景运说，他见过董其昌临的《鹊华秋色图》，已赞叹不已，如今看到原作，更觉无话可说。",
+            "en": "Wu Jingyun says he had already admired Dong Qichang's copy of the picture; now, seeing the original, he was lost for words.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "曹溶说，世人只知看重元末四家，不懂推尊赵孟頫，“不过胸中无书耳”；此卷原藏金沙旧家，如今归胶州张先三，好像鹊、华两山有灵，让主人把它带回了家乡。",
+            "en": "Cao Rong complains that people value the four late-Yuan masters but not Zhao, 'only because they have no books in their heads'; the scroll had been with an old family in Jinsha and now belonged to Zhang Xiansan of Jiaozhou, as if the two mountains had spirits and had brought it home to their own region.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          88.0,
+          97.8
+        ]
       }
-    }
+    ]
   }
 }

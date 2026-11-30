@@ -137,6 +137,14 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-25"
+      },
+      "taipei_fuchun": {
+        "kind": "museum",
+        "title": "Dwelling in the Fuchun Mountains (Master Wuyong scroll): record and inscriptions",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/1194?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "alt": {
@@ -163,7 +171,127 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "画上：四处早期的题字",
+          "en": "On the painting itself: four early marks",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "右上角的“韩幹画照夜白”是南唐后主李煜写的，签着他的花押。",
+            "en": "At the top right, 韓幹畫照夜白, 'Night-Shining White painted by Han Gan', was written by Li Yu, the last ruler of the Southern Tang, and signed with his cipher.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          },
+          {
+            "zh": "左上角的“彦远”是张彦远的签名；米芾也留下一个“芾”字和一方“平生真赏”印。",
+            "en": "Yanyuan, at the top left, is the signature of Zhang Yanyuan; Mi Fu left the single character 芾 and a seal reading 'a true pleasure of my life'.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          },
+          {
+            "zh": "画上方中间的五行诗是乾隆1746年冬题的，说即使曹霸那样的大画家，画这样的马的肉也很难。",
+            "en": "The five columns of verse in the middle of the top are Qianlong's, written in the winter of 1746: even a master like Cao Ba would find this horse's flesh hard to paint.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          100
+        ]
+      },
+      {
+        "title": {
+          "zh": "乾隆的跋：同一批画里的《富春山居图》",
+          "en": "Qianlong's note: the Fuchun scroll in the same sale",
+          "sources": [
+            "museum",
+            "taipei_fuchun"
+          ]
+        },
+        "text": [
+          {
+            "zh": "乾隆1746年写道，他读张彦远的《名画记》，知道韩幹为唐明皇画过《玉花骢》《照夜白》，一直想看到真迹；最近有人卖来黄公望的《富春山居图》等画，他认定黄公望那件是伪作，而这卷《照夜白》神采飞腾，必是韩幹手笔，便命人买下。",
+            "en": "In 1746 Qianlong wrote that Zhang Yanyuan's Record of Famous Painters told him Han Gan had painted Jade Flower and Night-Shining White for Emperor Xuanzong, and that he had long wanted to see them; recently someone had offered Huang Gongwang's Dwelling in the Fuchun Mountains and other paintings; the Huang he judged a fake, but this Night-Shining White was so alive that it must be by Han Gan, and he had it bought.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "那件被他判为伪作的，就是今天台北故宫收藏、定为黄公望真迹的《无用师卷》：台北的记录里，乾隆的题识也说它是1746年冬天有人卖来的。",
+            "en": "The 'fake' was the Master Wuyong scroll now in Taipei, catalogued there as Huang Gongwang's own; Qianlong's note on that scroll also says it was offered to him in the winter of 1746.",
+            "sources": [
+              "taipei_fuchun",
+              "museum"
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "宋元的观者",
+          "en": "Song and Yuan viewers",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "向子諲1138年在凝香阁一同观看；吴说写道，凡有南唐花押鉴定过的东西，大多是真的。",
+            "en": "Xiang Ziyin viewed it at the Ningxiang Studio in 1138, and Wu Yue noted that objects authenticated with the Southern Tang ruler's cipher are mostly genuine.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "危素题诗，称韩幹的画马是神品。",
+            "en": "Wei Su wrote a poem for it, calling Han Gan's horse painting 'of the divine class'.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "画肉还是画骨：楚惟善与乾隆",
+          "en": "Flesh or bone? Chu Weishan and Qianlong",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "楚惟善1320年说，杜甫说韩幹善于画马的肉而不画骨，这卷正可以印证；他还认为此画最早是曹霸画的，韩幹是曹霸的学生，临摹老师的画也不奇怪。",
+            "en": "Chu Weishan wrote in 1320 that Du Fu had said Han Gan painted a horse's flesh rather than its bones, and that this scroll bears him out; he thought the first version was Cao Ba's, and that Han, Cao's pupil, may well have copied it.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "乾隆1747年的长诗则回应说，“杜老画肉非相讪”，杜甫说韩幹画肉并不是讥讽。",
+            "en": "Qianlong answered in a long poem of 1747 that old Du Fu's remark about painting flesh was no criticism at all.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
       }
-    }
+    ]
   }
 }

@@ -166,7 +166,103 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "松枝的末梢",
+          "en": "The tips of the branches",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画卷右端是伸出的松枝，松针一簇簇像刺。",
+            "en": "At the right, the pine's branches reach out, their needles in bristling clusters.",
+            "sources": [
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          30.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "盘曲的枝干",
+          "en": "The twisting limbs",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "枝干弯曲盘绕，一开一合、一起一伏，贯穿整幅横卷。",
+            "en": "The limbs bend and coil; opening and closing, rising and falling, they carry the design across the scroll.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          30.0,
+          60.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "缠着藤蔓的树干",
+          "en": "The trunk, wrapped in vines",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "粗大的树干上缠着浅色的藤蔓。",
+            "en": "Pale vines wind around the massive trunk.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          60.0,
+          90.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "文徵明的题诗",
+          "en": "Wen Zhengming's inscription",
+          "sources": [
+            "insc",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“变化势难缚，虬髯似戟森。”署名“徵明”，钤“文徵明印”“衡山”两印。",
+            "en": "'The force of change is beyond restraint; the dragon's whiskers are likened to a forest of spears.' He signed it Zhengming, with two seals, Wen Zhengming yin and Hengshan.",
+            "sources": [
+              "insc"
+            ]
+          }
+        ],
+        "at": [
+          90.0,
+          97.0
+        ]
       }
-    }
+    ]
   }
 }

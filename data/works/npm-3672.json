@@ -145,6 +145,14 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-25"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/3672?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "alt": {
@@ -163,7 +171,174 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "春晨：雾中的柳树",
+          "en": "Spring morning: willows in the mist",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画卷从晨雾中的柳树、假山和水边开始，远处立着旗杆。",
+            "en": "The scroll opens on willows, a garden rock and water in the morning mist, with flagpoles in the distance.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "台北故宫说，这幅画以春日晨曦中的汉代宫廷为题，描绘后宫女子的种种情态。",
+            "en": "Taipei says the painting imagines a Han palace at dawn in spring, showing the women of the inner quarters in all their activities.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "项元汴在卷首用《千字文》第742字“虑”给这件藏品编号。",
+            "en": "At the front of the scroll Xiang Yuanbian numbered it with 慮, the 742nd character of the Thousand Character Classic.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          20.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "宫门、孔雀与庭院",
+          "en": "A palace gate, peacocks and a courtyard",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "穿过红色的宫门和长廊，庭院里有一对孔雀，女子们在亭中和树下。",
+            "en": "Past a red gate and a long gallery, a pair of peacocks walk in a courtyard, with women in a pavilion and under the trees.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，画家用笔清劲，赋色妍雅，林木奇石与华丽的宫殿穿插掩映。",
+            "en": "The museum says the brushwork is pure and strong and the colours refined, with trees and ornamental rocks set among the splendid buildings.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          20.0,
+          37.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "赏花与奏乐",
+          "en": "Flowers and music",
+          "sources": [
+            "image",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "高大的假山旁，女子在照料花木；殿中一群女子在弹奏乐器。",
+            "en": "By a tall garden rock women tend the flowers; in a hall, a group plays musical instruments.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，画中除了宫中女子，还融入了琴、棋、书、画、鉴古、莳花等文人的闲雅活动。",
+            "en": "The museum says that besides the women, the painting includes the scholar's pastimes: the zither, go, calligraphy and painting, looking at antiques and growing flowers.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          37.0,
+          60.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "殿中与院中",
+          "en": "In the halls and the courtyard",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "这一段的殿里，有人围着桌子，有人展开长卷观看；院中还有女子坐在地上，围成一圈。",
+            "en": "In these halls women gather round a table and unroll a long scroll to look at it; in the courtyard others sit together in a circle on the ground.",
+            "sources": [
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          60.0,
+          79.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "毛延寿为王昭君画像",
+          "en": "Mao Yanshou paints Wang Zhaojun",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "殿里一位画师正在为一位宫女画像：这就是毛延寿为王昭君写像的故事。",
+            "en": "In a hall a court painter is painting a woman's portrait: the story of Mao Yanshou painting Wang Zhaojun.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          },
+          {
+            "zh": "相传宫女们贿赂画师，好让画像比本人更美；王昭君不肯行贿，画像便不讨好，于是被冷落；后来她远嫁外族，皇帝这才发现她的美貌，懊悔不已，画师被处死。",
+            "en": "The legend is that the palace women bribed the painter for flattering portraits; Wang Zhaojun refused, her portrait was unflattering and she was neglected, and when she was sent away to marry a foreigner, the emperor at last saw her beauty and regretted it. The painter was executed.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "馆方指出，同一题材的画有的画这一段，有的不画，可见本来没有固定的故事。",
+            "en": "The museum notes that some versions of this subject include the scene and some do not, so there was no fixed story.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "卷末有仇英的落款“仇英实父谨制”，馆方说卷末还有项元汴“价值两百金”的题记。",
+            "en": "At the end is Qiu Ying's signature, and the museum says Xiang Yuanbian noted there that the scroll was 'worth two hundred in gold'.",
+            "sources": [
+              "colophons",
+              "museum",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          79.5,
+          96.5
+        ]
       }
-    }
+    ]
   }
 }

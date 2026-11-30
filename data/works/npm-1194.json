@@ -6,7 +6,7 @@
     "dep": "P",
     "object_number": "故畫001016N000000000",
     "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/1194?dep=P",
-    "accessed": "2026-11-24",
+    "accessed": "2026-11-30",
     "image": "K2A001016N000000000SDAAA"
   },
   "category": "painting",
@@ -39,7 +39,7 @@
   },
   "image": {
     "src": "img/works/npm-1194.jpg",
-    "width": 8325,
+    "width": 13428,
     "height": 448,
     "thumb": "img/works/npm-1194-thumb.jpg"
   },
@@ -114,8 +114,8 @@
       }
     ],
     "alt": {
-      "zh": "一幅极长而窄的淡墨手卷：起伏的山丘，岸边有树和小屋，中间是开阔的江面。",
-      "en": "A very long, narrow handscroll in pale ink: rolling hills, river banks with trees and small houses, and open water."
+      "zh": "一幅极长的手卷：开头是董其昌的题跋；接着是淡墨的富春山水，有江面、小岛、起伏的山峦和高峰；画末是黄公望的自题，后面是一长串明清题跋。",
+      "en": "A very long handscroll: Dong Qichang's colophon at the start; then the pale-ink landscape of river, islands, rolling hills and tall peaks; then Huang Gongwang's own inscription and a long run of Ming and Qing colophons."
     },
     "overrides": {
       "year": 1347,
@@ -125,8 +125,8 @@
       }
     },
     "image_choice": {
-      "region": "pct:38,0,62,100",
-      "note": "The painting only; the museum image is the whole scroll, with later inscriptions."
+      "thumb_at": 80,
+      "note": ""
     },
     "status": "ai_draft",
     "views": [
@@ -177,6 +177,14 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-24"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/1194?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "checked": {
@@ -184,7 +192,402 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "开卷：董其昌的题跋（1596年）",
+          "en": "At the start: Dong Qichang's colophon, 1596",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "董其昌说，他见过的另外两卷黄公望长卷笔意颓然，不像真迹；只有这一卷取法董源、巨然，天真烂漫，又极精能，是黄公望一生最得意的作品。",
+            "en": "Dong Qichang writes that two other long scrolls by Huang he had seen were lifeless and did not look genuine; only this one, modelled on Dong Yuan and Juran, was natural and highly accomplished at once, the most satisfying work of Huang's life.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他买下此卷，藏在画禅室，感叹：“吾师乎！吾师乎！一丘五岳，都具是矣。”",
+            "en": "He bought it and kept it in his Huachan Studio, exclaiming: 'My teacher! My teacher! One hill and all five sacred peaks are here.'",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          1.7
+        ]
+      },
+      {
+        "title": {
+          "zh": "画卷开头：江水与小岛",
+          "en": "The painting opens: water and low islands",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画从开阔的江面、远处平缓的山影，和一座长着树、盖着小屋的岛屿开始。",
+            "en": "It opens on wide water, a low line of distant hills and an island with trees and small houses.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "台北故宫说，这件《无用师卷》由六张纸接成，第一张纸的前端有残损修补的痕迹；原来的开头一段因火灾被裁下，现藏浙江省博物馆。",
+            "en": "Taipei says this Master Wuyong scroll is made of six sheets of paper joined together, and that the first sheet shows old damage and repairs at its front; the original opening, cut away after a fire, is now in the Zhejiang Provincial Museum.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "火灾的年代，馆方中文说明作“明末”，英文说明作1650年。",
+            "en": "The museum's Chinese text puts the fire at the end of the Ming; its English text says 1650.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          1.7,
+          8.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "写在画上的乾隆题识",
+          "en": "Written on the painting: the Qianlong emperor's verdict",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "梁诗正奉乾隆之命，把乾隆的题识写在画上。",
+            "en": "Liang Shizheng wrote out this note of the emperor's on the painting itself, at his command.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "乾隆说，他已藏有一卷《山居图》；1746年冬又有人卖来这一卷，比较之后，他认定旧藏是真迹，这一卷笔力软弱，必是伪作，但画格秀润可喜，仍以二千金买下。",
+            "en": "He says he already owned a scroll called Dwelling in the Mountains; when this one was offered for sale in winter 1746, he compared the two and decided his own was the genuine one, while this one, its brushwork weak, was no doubt a fake, though pleasing enough in style for him to buy it for two thousand in gold.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          8.3,
+          12.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "圆浑的山峦，层层逼近",
+          "en": "Rounded hills, close and layered",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "这里第一道山脉升起，林木茂密，山间散落着房屋。",
+            "en": "Here the first great range rises, thickly wooded and dotted with houses.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，全卷山体从圆浑逼近、层叠后退，到平缓的坡岸和耸立的高峰，形态十分丰富。",
+            "en": "The museum says the mountains change across the scroll from rounded forms close up, stacked in layers behind, to gentle slopes and banks and tall peaks.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "黄公望先用淡墨布局，再用浓墨、干笔完成，最后加上点苔；房屋、树枝和树叶都简化到最单纯的形状。",
+            "en": "Huang laid out the design in light ink, finished it with darker, drier brushwork, and then scattered dots across it; buildings, branches and leaves are reduced to the simplest forms.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          12.0,
+          31.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "江面开阔，坡岸平缓",
+          "en": "Open river and a long, low bank",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "群山退去，留下一长段平缓的坡岸、树丛和开阔的江面，水上有小船。",
+            "en": "The mountains fall back to a long, low bank, clumps of trees and open water with small boats.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，画中的渔人来自他游历时看到的情景；笔法带有董源的“披麻皴”，特别适合表现江南起伏的山水。",
+            "en": "The museum says the fishermen come from what he saw on his travels, and that the brushwork recalls Dong Yuan's 'hemp-fibre' texture strokes, suited to the rolling landscape of the south.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          31.0,
+          50.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "最后的高峰",
+          "en": "The last tall peaks",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画到后段，一座高峰陡然耸起，后面是层层远山。",
+            "en": "Near the end a tall peak rises steeply, with distant ranges behind it.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，这不只是富春隐居的景致，更是黄公望探索自然之后心中理想的山水。",
+            "en": "The museum calls it not just the scenery of a hermit's life at Fuchun but Huang's ideal image of landscape, reached through his exploration of nature.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          50.0,
+          63.4
+        ]
+      },
+      {
+        "title": {
+          "zh": "黄公望的自题（1350年）",
+          "en": "Huang Gongwang's own inscription, 1350",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "他写道：1347年回到富春山居，无用师同去；闲时在南楼画成此卷的布局，此后一点一点地填补，三四年还没画完，因为画留在山中，而他云游在外。",
+            "en": "He writes that in 1347 he went back to live in the Fuchun Mountains, and Master Wuyong went with him; in spare days at the Southern Tower he laid out the whole scroll, then filled it in bit by bit; three or four years later it was still unfinished, because it stayed in the mountains while he travelled.",
+            "sources": [
+              "colophons",
+              "museum"
+            ]
+          },
+          {
+            "zh": "无用担心有人“巧取豪夺”，所以请他先在卷末写下这段话，让人知道完成它有多难。",
+            "en": "Wuyong worried that someone might take it by trickery or force, so Huang wrote this at the end first, to show how hard it had been to finish.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "落款是1350年，写于云间夏氏的知止堂。",
+            "en": "He signed it in 1350 at the Xia family's Zhizhi Hall in Yunjian.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          63.4,
+          66.1
+        ]
+      },
+      {
+        "title": {
+          "zh": "沈周的题跋（1488年）",
+          "en": "Shen Zhou's colophon, 1488",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "沈周说此卷“全在巨然风韵中来”；原来卷后还有当时名人的题跋，年久脱落了，只有画完好无恙。",
+            "en": "Shen Zhou says the scroll 'comes entirely from the spirit of Juran', and that the colophons by famous men of Huang's time had fallen away over the years, leaving only the painting unharmed.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "此卷原为他所有，后来失去了；如今苏州的樊节推出重价买回。",
+            "en": "It had once been his, and he lost it; now Judge Fan of Suzhou had bought it at a high price.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他的结论是：“人品高，则画亦高。”",
+            "en": "His conclusion: 'If a man's character is lofty, his painting is lofty too.'",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          66.1,
+          72.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "文彭、王穉登、周天球（1570—1571年）",
+          "en": "Wen Peng, Wang Zhideng and Zhou Tianqiu, 1570–71",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "文彭记下：沈周失去此卷后，凭记忆另画了一卷，1487年为樊节推所得；第二年樊公又得到这卷原作，两卷成了一对。",
+            "en": "Wen Peng records that after Shen Zhou lost the scroll he painted it again from memory, and Judge Fan acquired that version in 1487; the next year Fan obtained this original too, and the pair was complete.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1571年，王穉登在梁溪谈氏的澂怀阁观看；四十二天后，周天球在天籁堂把两卷并排看了一整天。",
+            "en": "In 1571 Wang Zhideng viewed it at the Tan family's Chenghuai Pavilion in Liangxi; forty-two days later Zhou Tianqiu spent a whole day at the Tianlai Hall looking at the two scrolls side by side.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          72.8,
+          78.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "邹之麟：画中的《兰亭》",
+          "en": "Zou Zhilin: the Orchid Pavilion of painting",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "邹之麟说，黄公望在画家中就像书法中的王羲之，而这卷《富春山图》又是他的《兰亭》。",
+            "en": "Zou Zhilin says that Huang is to painters what Wang Xizhi is to calligraphers, and that this scroll is his Orchid Pavilion.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他写到藏家问卿与此卷相伴数十年，睡觉、吃饭都放在身边；改朝换代时，问卿什么都不顾，只赤脚带着这一卷逃走。",
+            "en": "He describes how its owner, Wenqing, lived with the scroll for decades, sleeping and eating beside it; when the dynasty fell, Wenqing took nothing else, fleeing barefoot with this scroll.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          79.3,
+          86.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "沈德潜的两段跋（金士松1786年补书）",
+          "en": "Shen Deqian's two colophons, copied by Jin Shisong in 1786",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "这两段跋记下了此卷的流传：入清以后归高江村，他以六百金收藏；后来归王俨斋，价钱相同。",
+            "en": "They trace the scroll's owners: in the Qing it went to Gao Jiangcun, who paid six hundred in gold, and then to Wang Yanzhai for the same price.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "王俨斋去世后，仆人带着它到苏州求售，要价千金，一个多月卖不出去，又转到扬州。",
+            "en": "After Wang's death his servant took it to Suzhou asking a thousand in gold; after a month with no buyer it went on to Yangzhou.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1786年冬，金士松奉乾隆之命把这两段跋补写在卷末。",
+            "en": "In winter 1786 Jin Shisong copied them onto the end of the scroll by imperial order.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          88.2,
+          94.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "大臣们的结论：“仿本之佳者”",
+          "en": "The courtiers' verdict: 'a fine imitation'",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "梁国治、刘墉、曹文埴、彭元瑞、王杰、金士松、董诰七位大臣联名题跋，由金士松书写。",
+            "en": "Seven officials, Liang Guozhi, Liu Yong, Cao Wenzhi, Peng Yuanrui, Wang Jie, Jin Shisong and Dong Gao, signed this joint colophon, written out by Jin Shisong.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他们与宫中旧藏的《富春山居图》比较，断定这一卷“特仿本之佳者耳”，列入《石渠宝笈》次等。",
+            "en": "Comparing it with the Fuchun scroll long kept in the palace, they concluded that this one was 'only a fine imitation', ranked in the second class of the Shiqu baoji catalogue.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "他们弄反了：这一卷才是真迹，这个错误直到1816年才得到纠正。",
+            "en": "They had it backwards: this is the genuine scroll, and the mistake was put right only in 1816.",
+            "sources": [
+              "wiki"
+            ]
+          }
+        ],
+        "at": [
+          94.0,
+          98.5
+        ]
       }
-    }
+    ]
   }
 }

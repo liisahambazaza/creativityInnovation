@@ -161,7 +161,136 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "悬垂的石块与第一首诗",
+          "en": "An overhanging rock, and the first poem",
+          "sources": [
+            "image",
+            "insc"
+          ]
+        },
+        "text": [
+          {
+            "zh": "第一首诗：“去天才尺五，只见白云行。云何画黄花，云中是金城。”",
+            "en": "The first poem: 'A foot and half from heaven, one can see the floating white clouds. Why do I paint the yellow flowers? For amid the clouds is the City of Gold.'",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "馆方说，石下零星的菊花呼应诗中的“金城”。",
+            "en": "The museum notes that the chrysanthemums scattered at the lower edge of the rock echo the poem's City of Gold.",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "每首诗后都钤一方“个山”印，形状像软泥上的鞋印。",
+            "en": "Each poem ends with his seal 个山, Ge shan, shaped like a shoe print in soft mud.",
+            "sources": [
+              "insc",
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          6.8,
+          33.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "大石与小鱼",
+          "en": "A rock and a small fish",
+          "sources": [
+            "image",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "一块只用几笔勾出轮廓的大石，左边游着一条小鱼。",
+            "en": "A great rock drawn in a few outlines, with a small fish swimming at its left.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，八大山人画中的鱼常常望向天上，游在没有边际的空间里。",
+            "en": "The museum says the fish in his paintings often look up towards heaven, swimming in a pond of undefined space.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          33.5,
+          50.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "第二首诗：双鲤",
+          "en": "The second poem: twin carp",
+          "sources": [
+            "insc"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“双井旧中河，明月时延伫。黄家双鲤鱼，为龙在何处。”",
+            "en": "'The Twin Wells was once in midstream. A bright moon shines in time and lingers. The twin carp in the Huang family, where do they go to change into dragons?'",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "诗下又有一条小鱼。",
+            "en": "Another small fish swims below the poem.",
+            "sources": [
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          50.5,
+          62.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "第三首诗：黄颊鱼",
+          "en": "The third poem: a yellowcheek",
+          "sources": [
+            "insc"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“三万六千顷，毕竟有鱼行。到此一黄颊，海潮次上笙。”",
+            "en": "'To this 36,000 qing of water, here a fish is coming at last. It is but a yellowcheek. Over the ocean tides rises the sound of sheng.'",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "馆方解释，三万六千顷指太湖；诗中提到的黄颊鱼说明原画可能更长，还画了另一条鱼。",
+            "en": "The museum explains that 36,000 qing stands for Lake Tai, and that the yellowcheek suggests the painting was once longer, with another fish.",
+            "sources": [
+              "insc"
+            ]
+          }
+        ],
+        "at": [
+          62.0,
+          75.2
+        ]
       }
-    }
+    ]
   }
 }

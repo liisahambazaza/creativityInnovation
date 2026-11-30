@@ -143,7 +143,167 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "画前：乾隆的题签和引首",
+          "en": "Before the painting: Qianlong's label and frontispiece",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "乾隆皇帝在题签上写着“钱选观鹅图真迹，内府御玩”，又在引首写了四个大字“山阴逸兴”。",
+            "en": "On the label strip the Qianlong emperor wrote 'Qian Xuan's Watching Geese, a genuine work; a delight for imperial enjoyment', and on the frontispiece four large characters, 山陰逸興, 'Untrammeled spirit at Shanyin'.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "青绿山水",
+          "en": "Blue-and-green mountains",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画卷从青绿色的山峦开始，山下是水岸和小屋。",
+            "en": "It opens with blue and green mountains above a shore and small houses.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "大都会说，钱选有意用古拙的“青绿”画法。",
+            "en": "The Met says Qian Xuan painted in a deliberately primitive 'blue-and-green' style.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          23.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "空阔的水面",
+          "en": "Open water",
+          "sources": [
+            "image",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "大片空白的水面，只有几处沙洲和竹丛。",
+            "en": "A wide stretch of empty water, with a few sandbanks and clumps of bamboo.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "大都会认为，画家有意不让空间显得真实，营造出梦一般的古代，借此表达宋室灭亡后的疏离之感。",
+            "en": "The Met suggests he kept the space from reading as real, a dreamlike antiquity that expressed the break he felt after the fall of the Song royal house.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          23.0,
+          50.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "王羲之在亭中观鹅",
+          "en": "Wang Xizhi watches the geese from his pavilion",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "亭中坐着王羲之，望着水上的两只鹅。",
+            "en": "Wang Xizhi sits in the pavilion, watching two geese on the water.",
+            "sources": [
+              "image",
+              "museum"
+            ]
+          },
+          {
+            "zh": "大都会说，这位传奇的书法大师也修习道家炼丹术，据说从鹅颈优美的转动中得到灵感。",
+            "en": "The Met says the legendary calligrapher, who also practised Daoist alchemy, was said to draw inspiration from the graceful neck movements of geese.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          50.0,
+          80.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "钱选的题诗",
+          "en": "Qian Xuan's poem",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“修竹林间爽致多，闲亭坦腹意如何。为书道德遗方士，留得风流一爱鹅。”署名“吴兴钱选舜举”。",
+            "en": "His poem, signed 'Qian Xuan, Shunju, from Wuxing', pictures Wang at ease in a quiet pavilion among the bamboo, writing out the Daode jing for a Daoist, and remembered as a man who loved geese.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          80.0,
+          100
+        ]
+      },
+      {
+        "title": {
+          "zh": "画后：五十多首诗",
+          "en": "After the painting: more than fifty poems",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "1746年正月初七，乾隆命内廷诸臣一同观看并题诗；梁诗正的诗排在卷后题跋的第一位。",
+            "en": "On the seventh day of the first month of 1746 the Qianlong emperor showed the scroll to his court officials and had them write poems on it; Liang Shizheng's comes first among the colophons.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "后来的题诗一直写到二十世纪，最晚的一首写于1940年，几乎都沿用钱选诗的韵脚“多”“何”“鹅”。",
+            "en": "The poems go on into the twentieth century, the latest dated 1940, and nearly all reuse the rhyme words of Qian Xuan's poem: 多, 何 and 鵝.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
       }
-    }
+    ]
   }
 }

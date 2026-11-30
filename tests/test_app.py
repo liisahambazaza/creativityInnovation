@@ -112,7 +112,30 @@ def test_handscroll_page_is_a_scroll_viewer(client):
 
 
 def test_image_choice_note_is_shown(client):
-    assert "The painting only" in html(client.get("/w/npm-909?lang=en"))
+    assert "Joined by Kànjiàn from 20 of the museum&#39;s section photographs" in html(
+        client.get("/w/npm-14714?lang=en")
+    )
+
+
+def test_handscroll_lists_its_parts_in_unrolling_order(client):
+    page = html(client.get("/w/npm-3?lang=en"))
+    assert page.count('class="unroll-part"') == 14
+    assert (
+        page.index("Frontispiece: the Qianlong emperor") < page.index("Back mounting strip") < page.index("967 years")
+    )
+    assert 'data-at="0.0 17.1"' in page
+    # the parts come right under the image, before the title
+    assert page.index('class="unroll"') < page.index("<h1>")
+    assert "Each part was checked against the sources it cites on 2026-11-30" in page
+
+
+def test_a_part_left_off_the_photograph_says_so(client):
+    page = html(client.get("/w/npm-43?lang=en"))
+    assert page.count("This part is not in the image shown on this page") == 1
+
+
+def test_works_that_are_not_handscrolls_have_no_parts(client):
+    assert 'class="unroll"' not in html(client.get("/w/npm-1195?lang=en"))
 
 
 def test_previous_and_next_links(client):
@@ -169,6 +192,13 @@ def test_api_work_has_everything_and_says_what_is_ai_drafted(client):
     assert data["editorial"]["checked"]["on"]
     assert all(s["sources"] for s in data["editorial"]["intro"])
     assert data["museum_text"]["zh"]
+
+
+def test_api_gives_a_handscrolls_parts(client):
+    sections = client.get("/api/works/npm-3").get_json()["editorial"]["sections"]
+    assert len(sections) == 14
+    assert sections[0]["at"] == [0.0, 17.1] and sections[0]["title"]["sources"] == ["colophons"]
+    assert all(s["sources"] for part in sections for s in part["text"])
 
 
 def test_api_unknown_work(client):

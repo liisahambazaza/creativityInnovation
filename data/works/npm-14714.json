@@ -39,17 +39,18 @@
   },
   "image": {
     "src": "img/works/npm-14714.jpg",
-    "width": 3058,
-    "height": 2037,
+    "width": 16254,
+    "height": 738,
     "thumb": "img/works/npm-14714-thumb.jpg"
   },
   "editorial": {
     "intro": [
       {
-        "zh": "苏轼是宋代杰出的书法家、政治家和文学家，1080年被贬到黄州。",
-        "en": "Su Shi, an outstanding calligrapher, statesman and writer of the Song, was exiled to Huangzhou in 1080.",
+        "zh": "苏轼是宋代一流的书法家、政治家和文学家，被贬到黄州；台北故宫的说明对贬谪的年份有1079年和1080年两种说法。",
+        "en": "Su Shi, an outstanding calligrapher, statesman and writer of the Song, was exiled to Huangzhou; Taipei's texts give the year both as 1079 and as 1080.",
         "sources": [
-          "museum"
+          "museum",
+          "anime"
         ]
       },
       {
@@ -78,8 +79,8 @@
     ],
     "look_for": [
       {
-        "zh": "这一段里写得很大的“破灶烧湿苇”几个字。",
-        "en": "In this section, the large characters 破竈燒濕葦 ('a broken stove, burning wet reeds').",
+        "zh": "大字“破灶烧湿苇”（破灶里烧着湿芦苇）。",
+        "en": "The large characters 破竈燒濕葦 ('a broken stove, burning wet reeds').",
         "sources": [
           "image"
         ]
@@ -99,17 +100,18 @@
         ]
       },
       {
-        "zh": "卷末有他的朋友黄庭坚的题跋，字比苏轼的还大（这一段里看不到）。",
-        "en": "At the end of the scroll, a colophon by his friend Huang Tingjian, in characters even larger than Su's (not in this section).",
+        "zh": "两首诗后面，好友黄庭坚的题跋，字比苏轼的还大。",
+        "en": "After the poems, a colophon by his friend Huang Tingjian, in characters even larger than Su's.",
         "sources": [
           "anime",
-          "ninety"
+          "ninety",
+          "image"
         ]
       }
     ],
     "alt": {
-      "zh": "手卷中的一段：泛黄纸上一列列粗重的黑色行书，有几个字比其他字大得多，还有红色印章。",
-      "en": "A section of a handscroll in bold running-script calligraphy: columns of black characters on yellowed paper, a few much larger than the rest, with red seals."
+      "zh": "一幅长手卷：开头是乾隆皇帝题写的“雪堂余韵”；接着是苏轼的两首寒食诗，粗重的行书字有大有小；后面是黄庭坚字更大的题跋，以及一长串后人的题跋，有的写于二十世纪。",
+      "en": "A long handscroll: the Qianlong emperor's title 雪堂餘韻 at the start; Su Shi's two Cold Food poems in bold running script, the characters large and small; then Huang Tingjian's colophon in even larger characters and a long run of later colophons, some from the twentieth century."
     },
     "overrides": {
       "title": {
@@ -123,9 +125,30 @@
       }
     },
     "image_choice": {
-      "canvas": "PAD",
-      "region": "pct:0,0,100,89",
-      "note": "One section: the poem's climax. The museum photographs this scroll in sections."
+      "keep": true,
+      "note": "Joined by Kànjiàn from 20 of the museum's section photographs, taken in order along the scroll; the joins are ours.",
+      "joined_from": [
+        "PBO",
+        "PBN",
+        "PBM",
+        "PBL",
+        "PBK",
+        "PBJ",
+        "PBI",
+        "PBH",
+        "PBG",
+        "PBF",
+        "PBE",
+        "PBD",
+        "PBC",
+        "PBB",
+        "PBA",
+        "PAZ",
+        "PAY",
+        "PAX",
+        "PAW",
+        "PAV"
+      ]
     },
     "status": "ai_draft",
     "views": [
@@ -185,14 +208,322 @@
         "publisher": "National Palace Museum, Taipei",
         "author": "",
         "accessed": "2026-11-24"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/14714?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
+      },
+      "poem": {
+        "kind": "inscription",
+        "title": "寒食雨二首 (蘇軾): the text of the two poems, with notes on the characters crossed out",
+        "url": "https://zh.wikisource.org/wiki/%E5%AF%92%E9%A3%9F%E9%9B%A8%E4%BA%8C%E9%A6%96",
+        "publisher": "Wikisource",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "checked": {
-      "on": "2026-11-24",
+      "on": "2026-11-30",
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "引首：乾隆题“雪堂余韵”",
+          "en": "Frontispiece: Qianlong's 雪堂餘韻",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "乾隆皇帝写下四个字“雪堂余韵”。",
+            "en": "The Qianlong emperor wrote four characters here: 雪堂餘韻, 'the lingering air of the Snow Hall'.",
+            "sources": [
+              "colophons",
+              "image"
+            ]
+          },
+          {
+            "zh": "后来内藤虎次郎在题跋中指出，这四个字写在精良的仿澄心堂纸上。",
+            "en": "Naitō Torajirō later noted in his colophon that they are written on a fine imitation of Chengxin Hall paper.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          15.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "第一首诗",
+          "en": "The first poem",
+          "sources": [
+            "poem",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“自我来黄州，已过三寒食。年年欲惜春，春去不容惜……”",
+            "en": "'Since I came to Huangzhou, three Cold Food festivals have passed. Each year I want to hold on to spring; spring goes, and will not be held…'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "诗的结尾：“何殊病少年，病起头已白。”写这一句时，他多写了一个“子”字，又把它点去。",
+            "en": "It ends: 'How am I different from a sick young man, risen from his sickbed with his hair already white?' Here he wrote an extra 子 and struck it out.",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "馆方指出，“年”“中”等字的最后一竖拖得很长，在空白处格外醒目。",
+            "en": "The museum points out characters such as 年 and 中, whose last vertical stroke trails far down into the empty paper.",
+            "sources": [
+              "anime"
+            ]
+          }
+        ],
+        "at": [
+          15.8,
+          21.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "第二首诗",
+          "en": "The second poem",
+          "sources": [
+            "poem",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“春江欲入户，雨势来不已。小屋如渔舟，濛濛水云里。空庖煮寒菜，破灶烧湿苇……”",
+            "en": "'The spring river is about to come in at the door; the rain keeps coming. My little house is like a fishing boat in the misty water and cloud. In the empty kitchen I boil cold greens; in the broken stove I burn wet reeds…'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "结尾是：“君门深九重，坟墓在万里。也拟哭途穷，死灰吹不起。”",
+            "en": "It ends: 'The ruler's gate is nine layers deep; my family's graves are ten thousand li away. I would weep like a man at the end of the road, but the dead ashes will not blow back to life.'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "这首诗里他也多写了一个“雨”字，又点去了；“苇”“纸”两字的长竖也拖得很长。",
+            "en": "In this poem he struck out an extra 雨, and the long last strokes of 葦 and 紙 trail down the paper.",
+            "sources": [
+              "poem",
+              "anime"
+            ]
+          },
+          {
+            "zh": "最后一行写着“右黄州寒食二首”。",
+            "en": "The last line reads 右黃州寒食二首: 'the above, two poems on the Cold Food Festival at Huangzhou'.",
+            "sources": [
+              "poem",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          21.3,
+          28.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "乾隆的题字（1748年）",
+          "en": "Qianlong's note, 1748",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "乾隆说，苏轼的字豪宕秀逸，是颜真卿、杨凝式以后第一人；此卷写于贬谪黄州时，后面黄庭坚的跋倾倒已极，正所谓“无意于佳乃佳”。",
+            "en": "Qianlong says Su's writing is bold and elegant, the best since Yan and Yang; this scroll was written in exile at Huangzhou, and Huang Tingjian's colophon after it is full of admiration: it is what people call 'good because it did not try to be good'.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          28.8,
+          31.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "黄庭坚的题跋",
+          "en": "Huang Tingjian's colophon",
+          "sources": [
+            "colophons",
+            "anime"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“东坡此诗似李太白，犹恐太白有未到处。此书兼颜鲁公、杨少师、李西台笔意。试使东坡复为之，未必及此。”",
+            "en": "'This poem of Dongpo's is like Li Bai's, and perhaps goes where even Li Bai did not. The calligraphy combines the brush of Yan Lugong, Yang Shaoshi and Li Xitai. If Dongpo tried to write it again, he might not equal it.'",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "结尾自谦：“它日东坡或见此书，应笑我于无佛处称尊也。”",
+            "en": "He ends modestly: 'If Dongpo sees this some day, he will laugh at me for setting myself up as the Buddha where there is no Buddha.'",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "馆方说，这段跋写于1100年九月以前，字比苏轼的诗还大。",
+            "en": "The museum says he wrote it before the ninth month of 1100, in characters even larger than Su's.",
+            "sources": [
+              "anime"
+            ]
+          }
+        ],
+        "at": [
+          31.2,
+          38.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "董其昌的短跋",
+          "en": "Dong Qichang's short note",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "董其昌说，他一生见过苏轼真迹不下三十多卷，一定以此卷为第一，并已把它摹刻进《戏鸿堂帖》。",
+            "en": "Dong Qichang says that of more than thirty genuine works by Su he had seen, this ranks first, and that he had already had it carved into his Xihong Hall compendium.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          38.8,
+          40.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "张縯的题跋",
+          "en": "Zhang Yan's colophon",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "张縯说，苏轼的诗卷是他家祖传之物；他的伯祖永安大夫曾带着苏轼的行书帖到眉州青神拜见黄庭坚，黄庭坚都在后面写了跋，这是其中之一。",
+            "en": "Zhang Yan writes that the poems had long been in his family: his great-uncle, the Yong'an magistrate, took pieces of Su's running script to call on Huang Tingjian at Qingshen in Meizhou, and Huang wrote colophons after each of them; this is one.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          43.0,
+          52.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "火、地震与战争：王世杰与内藤虎次郎",
+          "en": "Fire, earthquake and war: Wang Shijie and Naitō Torajirō",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "王世杰1959年记下：此帖经历了英法联军焚烧圆明园之劫，后来流入日本，又遇上东京空前的地震火灾；二战期间东京大半被炸毁，它依然无恙。",
+            "en": "Wang Shijie wrote in 1959 that the scroll had survived the burning of the Yuanmingyuan by British and French troops, then passed to Japan, where it came through the great Tokyo earthquake and fire, and the bombing that destroyed most of Tokyo in the Second World War.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "战争刚结束，他就托朋友找到它，买回中国。",
+            "en": "As soon as the war ended, he had friends track it down and bought it back.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "内藤虎次郎1924年说，地震以后，这件作品在他家里寄放了半年多。",
+            "en": "Naitō Torajirō wrote in 1924 that after the earthquake the scroll was kept at his house for more than half a year.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          58.8,
+          76.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "颜世清、罗振玉、郭彝民",
+          "en": "Yan Shiqing, Luo Zhenyu and Guo Yimin",
+          "sources": [
+            "colophons",
+            "ninety"
+          ]
+        },
+        "text": [
+          {
+            "zh": "颜世清1918年写道：此卷在咸丰十年圆明园被焚时幸存，流落民间，帖上的烧痕就是那时留下的。",
+            "en": "Yan Shiqing wrote in 1918 that the scroll survived the burning of the Yuanmingyuan and passed into private hands, and that its burn marks date from then.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "郭彝民记下，颜世清以六万元把它卖给了菊池惺堂。",
+            "en": "Guo Yimin recorded that Yan sold it to Kikuchi Seidō for sixty thousand yuan.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "台北故宫在1987年购入此卷。",
+            "en": "The National Palace Museum bought the scroll in 1987.",
+            "sources": [
+              "ninety"
+            ]
+          }
+        ],
+        "at": [
+          77.6,
+          88.4
+        ]
       }
-    }
+    ]
   }
 }

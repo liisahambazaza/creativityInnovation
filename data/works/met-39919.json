@@ -169,7 +169,170 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "卷前：王铎的题跋（1643年）",
+          "en": "Before the poem: Wang Duo's colophon, 1643",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "王铎的跋写在米芾书法的前面，他说米芾的字源自王羲之、王献之，纵横飘忽，像飞仙一样，深得《兰亭》笔法而不拘泥于摹仿。",
+            "en": "Wang Duo's colophon is mounted in front of Mi Fu's writing; he says Mi's calligraphy is rooted in Wang Xizhi and Wang Xianzhi, sweeping and darting like an immortal in flight, true to the Orchid Pavilion without slavishly copying it.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "他还说，自己愿意焚香睡在这卷字下面。",
+            "en": "He adds that he would burn incense and sleep beneath it.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          22.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "诗的开头：昨天的风",
+          "en": "The poem begins: yesterday's wind",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“昨风起西北，万艘皆乘便。今风转而东，我舟十五纤。”昨天刮西北风，万船顺风而行；今天风转向东，他的船要十五个人拉纤。",
+            "en": "'Yesterday's wind arose from the north-west, and countless boats took advantage of it; today the wind has turned east, and my boat needs fifteen men to tow it.'",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "大都会说，米芾悬臂作书，从肘部运笔；他不求每个字工整，而是任凭笔势，字形倾倒变形，只为表现力。",
+            "en": "The Met says Mi wrote with a suspended arm, from the elbow rather than the wrist, not aiming for perfect characters but letting the brush carry him, collapsing and distorting the characters for the sake of expression.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          22.0,
+          100
+        ]
+      },
+      {
+        "title": {
+          "zh": "与纤夫讲价",
+          "en": "Haggling with the trackers",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "纤夫力气用尽，他再雇人，给一百金还嫌少；船工怒吵，纤夫坐着瞪眼抱怨；船又陷在河泥里，一动不动。",
+            "en": "The trackers tire, so he hires more, but even a hundred in gold seems too little to them; the boatmen quarrel, the trackers sit and glare, and the boat sticks fast in the river mud.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "一拉如风车",
+          "en": "One pull, like a wind-borne chariot",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "加了钱，怨气全消，一拉之下船像风车一样前进，众人呼喊如临战阵。",
+            "en": "Paid more, the men forget their anger; with one heave the boat moves like a chariot in the wind, and they shout as if charging into battle.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "诗的结尾说：“万事须乘时，汝来一何晚。”",
+            "en": "The poem ends: 'All things must find their proper time, so why is it that you have come so late?'",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "落款说，纸是朱邦彦从秀州寄来的，诗是在吴江的船上写的，署名“米元章”。",
+            "en": "His note says Zhu Bangyan sent the paper from Xiuzhou and that he wrote this in a boat on the Wu River, signed Mi Yuanzhang.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "孙鑛的题跋（1591年）",
+          "en": "Sun Kuang's colophon, 1591",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "孙鑛说，他在家研究书法七年后才明白，古人写字关键在用笔；再看这卷字，焕然如神明，黄庭坚“快马斫阵”的比喻并不夸张。",
+            "en": "Sun Kuang says that only after seven years at home studying calligraphy did he understand that the ancients' secret lay in the use of the brush; seeing the scroll again, it shone like a god, and Huang Tingjian's comparison to a swift horse cutting through the battle line was no exaggeration.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "他说，他见过的古代法书很多，能断定是真迹的只有这一卷。",
+            "en": "Of all the old calligraphy he had seen, he wrote, this was the only work he could be sure was genuine.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "收藏印：从明内府到顾洛阜",
+          "en": "Collectors' seals: from the Ming palace to John M. Crawford",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "卷上有明初内府的半印、晋王朱棡的印，乾隆、嘉庆、宣统三位皇帝的印，最后是顾洛阜（John M. Crawford, Jr.）的印。",
+            "en": "The seals run from a half-seal of the early Ming palace and those of Zhu Gang, Prince of Jin, through the Qianlong, Jiaqing and Xuantong emperors, to John M. Crawford, Jr.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "1984年，顾洛阜把它捐给大都会，以纪念方闻教授。",
+            "en": "Crawford gave it to the Met in 1984, in honour of Professor Wen Fong.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ]
       }
-    }
+    ]
   }
 }

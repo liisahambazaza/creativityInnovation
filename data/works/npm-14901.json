@@ -39,8 +39,8 @@
   },
   "image": {
     "src": "img/works/npm-14901.jpg",
-    "width": 3058,
-    "height": 2037,
+    "width": 24909,
+    "height": 481,
     "thumb": "img/works/npm-14901-thumb.jpg"
   },
   "editorial": {
@@ -53,8 +53,8 @@
         ]
       },
       {
-        "zh": "777年，五十二岁的他摘录这些赠诗和颜真卿的序，写成了这一卷。",
-        "en": "In 777, at the age of 52, he copied out those poems and a preface by Yan Zhenqing to make this scroll.",
+        "zh": "777年，他抄录了这些诗和颜真卿的序，写成此卷；台北故宫的英文说明说他当时52岁，中文说明作53岁。",
+        "en": "In 777 he copied out those poems and a preface by Yan Zhenqing to make this scroll; Taipei's English text gives his age as 52, its Chinese text as 53.",
         "sources": [
           "museum"
         ]
@@ -99,16 +99,16 @@
         ]
       },
       {
-        "zh": "整卷长7.55米，这里只是其中一段。",
-        "en": "The whole scroll is 7.55 metres long; this is one section.",
+        "zh": "正文就有7.55米长；连同引首和题跋，整卷长约15米。",
+        "en": "The text alone is 7.55 metres long; with its frontispiece and colophons the scroll is about 15 metres.",
         "sources": [
           "museum"
         ]
       }
     ],
     "alt": {
-      "zh": "手卷中的一段：浅色纸上用黑墨写的快速、奔放的草书，有些字比其他字大得多。",
-      "en": "A section of a handscroll: fast, sweeping cursive characters in black ink on pale paper, some much larger than others."
+      "zh": "一幅很长的手卷：开头是篆书大字“藏真自序”；接着是七米多长、奔放连绵的草书，字有大有小；后面是许多宋代以来的题跋，中间还裱着一段黑底白字的拓本。",
+      "en": "A very long handscroll: large seal-script characters 藏真自序 at the start; then more than seven metres of sweeping, linked cursive, the characters large and small; then many colophons from the Song onward, with a black-and-white stone rubbing mounted among them."
     },
     "overrides": {
       "year": 777,
@@ -118,9 +118,52 @@
       }
     },
     "image_choice": {
-      "canvas": "PAW",
-      "region": "pct:0,0,100,89",
-      "note": "One section of the scroll, with some of its largest characters."
+      "keep": true,
+      "note": "Joined by Kànjiàn from 42 of the museum's section photographs, taken in order along the scroll; the joins are ours.",
+      "joined_from": [
+        "PBP",
+        "PBO",
+        "PBN",
+        "PBM",
+        "PBL",
+        "PBK",
+        "PBJ",
+        "PBI",
+        "PBH",
+        "PBG",
+        "PBF",
+        "PBE",
+        "PBD",
+        "PBC",
+        "PBB",
+        "PBA",
+        "PAZ",
+        "PAY",
+        "PAX",
+        "PAW",
+        "PAV",
+        "PAU",
+        "PAT",
+        "PAS",
+        "PAR",
+        "PAQ",
+        "PAP",
+        "PAO",
+        "PAN",
+        "PAM",
+        "PAL",
+        "PAK",
+        "PAJ",
+        "PAI",
+        "PAH",
+        "PAG",
+        "PAF",
+        "PAE",
+        "PAD",
+        "PAC",
+        "PAB",
+        "PAA"
+      ]
     },
     "status": "ai_draft",
     "views": [],
@@ -140,14 +183,354 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-24"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/14901?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "checked": {
-      "on": "2026-11-24",
+      "on": "2026-11-30",
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "引首：李东阳篆书“藏真自序”",
+          "en": "Frontispiece: Li Dongyang's seal script, 藏真自序",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "明代的李东阳用篆书大字写下标题“藏真自序”；藏真是怀素的字。",
+            "en": "Li Dongyang wrote the title in large seal script: 藏真自序, Cangzhen's own account. Cangzhen was Huaisu's style name.",
+            "sources": [
+              "colophons",
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          10.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "前隔水：乾隆的题诗",
+          "en": "Front mounting strip: Qianlong's poem",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "乾隆的诗开头说：“自叙曾闻世有三”，听说世上有三本《自叙》。",
+            "en": "Qianlong's poem begins by recalling that three copies of the Autobiography were said to exist.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          10.0,
+          11.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "开头六行",
+          "en": "The first six lines",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "怀素先讲自己的经历；后来吴宽引了其中一句：他“担笈杖锡西游上国”，背着书箱、拄着锡杖去了京城。",
+            "en": "Huaisu begins with his own story; the later colophon writer Wu Kuan quotes it: 'carrying a book box and a monk's staff, he travelled west to the capital'.",
+            "sources": [
+              "colophons",
+              "museum"
+            ]
+          },
+          {
+            "zh": "后来的题跋说，这开头六行是苏舜欽补写的，因为原来的第一张纸破碎了；文徵明说这六行纸墨略有不同，隐约看得出补过。",
+            "en": "Later colophons say these first six lines were written by Su Shunqin, whose family owned the scroll, because the first sheet had decayed; Wen Zhengming saw that their paper and ink differ slightly, faintly showing the repair.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          11.0,
+          13.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "赞美他的诗",
+          "en": "Verses in his praise",
+          "sources": [
+            "museum",
+            "kmfa"
+          ]
+        },
+        "text": [
+          {
+            "zh": "京城的名流纷纷写诗赞美他的草书，他把这些诗和颜真卿的序抄录在卷中。",
+            "en": "Famous men of the capital wrote poems praising his cursive, and he copied them out here with a preface by Yan Zhenqing.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "有的诗句用自然景象和夸张的话形容他的草书；台北故宫举的一句是，他的笔像蛇游走着溜进座位，又像暴风雨在墙上翻滚。",
+            "en": "Some lines compare his writing to sights in nature or praise it with wild exaggeration; one famous line, as Taipei translates it, has his brush vary 'as the snake glides poised into his post, or thrashes in tune with the windstorm upon the walls'.",
+            "sources": [
+              "museum",
+              "kmfa"
+            ]
+          }
+        ],
+        "at": [
+          13.8,
+          30.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "张旭的继承人",
+          "en": "Heir to Zhang Xu",
+          "sources": [
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "还有的诗句推崇他继承了张旭的“颠狂”。",
+            "en": "Other lines praise him as heir to the 'wild and crazy' cursive of Zhang Xu.",
+            "sources": [
+              "museum",
+              "kmfa"
+            ]
+          },
+          {
+            "zh": "馆方说，他用细笔硬毫写大字，笔画圆转，像曲折盘绕的钢索，收笔锐利如钩，所谓“铁画银钩”。",
+            "en": "Taipei says he wrote large characters with a fine, stiff brush, the strokes round and taut like twisting steel wire and ending as sharp as hooks: 'iron strokes and silver hooks'.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          30.0,
+          45.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "最大的字，和日期",
+          "en": "The largest characters, and the date",
+          "sources": [
+            "image",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "到了后段，有的字几乎占满纸的整个高度。",
+            "en": "Towards the end some characters fill almost the whole height of the paper.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "最后一行写着日期“大历丁巳冬十月廿有八日”，即777年；维基百科换算为777年12月2日。",
+            "en": "The last line gives the date: the 28th day of the tenth month, in winter, of the dingsi year of Dali, 777, which Wikipedia gives as 2 December 777.",
+            "sources": [
+              "image",
+              "museum",
+              "wiki"
+            ]
+          }
+        ],
+        "at": [
+          45.0,
+          57.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "卷上的早期题记（940—1748年）",
+          "en": "Early inscriptions on the scroll itself, 940–1748",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "日期后面有南唐昇元四年（940年）邵周重新装裱的题记，还有苏耆1010年、李建中第二年观看的题字。",
+            "en": "After the date come a note that Shao Zhou remounted the scroll in 940, under the Southern Tang, and viewing notes by Su Qi in 1010 and Li Jianzhong the next year.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "后来高士奇解释，苏耆就是苏舜钦的父亲。",
+            "en": "Gao Shiqi later explained that Su Qi was Su Shunqin's father.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "乾隆1748年也在这里题字，说怀素的字在豪迈中有淳穆之气，“此其所以神也”。",
+            "en": "Qianlong wrote here too in 1748: within its boldness Huaisu's writing has a pure, solemn air, 'and that is why it is divine'.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          57.0,
+          60.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "宋代的题跋",
+          "en": "Song colophons",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "杜衍1054年题诗称他是“狂僧草圣继张颠”；蒋之奇1083年说：“草书有妙理，惟怀素为得之。”",
+            "en": "Du Yan's poem of 1054 calls him 'the mad monk, sage of cursive, heir to Crazy Zhang'; in 1083 Jiang Zhiqi wrote that 'cursive has a subtle principle, and only Huaisu grasped it'.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "苏辙1096年说，世上流传的怀素书法，没有这样完整的；可惜他的哥哥和仲（苏轼）也在贬谪中，不能一见。",
+            "en": "In 1096 Su Zhe wrote that none of Huaisu's surviving calligraphy was as complete as this, and regretted that his elder brother Hezhong, that is Su Shi, also in exile, could not see it.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "曾纡1132年记下：《自叙》世传三本，这一本出自苏子美家；1090年苏液把它带到京城，和米芾在天清寺一起观看，当时米芾等人的题字后来都不见了。",
+            "en": "Zeng Yu recorded in 1132 that three copies were known and this one came from Su Zimei's family; in 1090 Su Ye took it to the capital and viewed it with Mi Fu at the Tianqing Temple, though the colophons Mi Fu and others wrote then were later lost.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          60.0,
+          79.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "明代的吴宽与李东阳",
+          "en": "Ming colophons: Wu Kuan and Li Dongyang",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "吴宽1493年说，此卷最初是南唐李氏之物，经苏、邵、吕三家，如今归谦斋先生徐公收藏；又记黄庭坚见到《自叙》以后，书法才大有进步。",
+            "en": "Wu Kuan wrote in 1493 that the scroll first belonged to the Southern Tang royal Li family, then passed through the Su, Shao and Lü families, and now belonged to Mr Xu, known as Qianzhai; he adds that Huang Tingjian's calligraphy improved only after he finally saw the Autobiography.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "李东阳1498年说，开头六行是苏舜钦补写的，此卷正与记载相合，所以是真迹无疑。",
+            "en": "Li Dongyang wrote in 1498 that the first six lines were supplied by Su Shunqin, which this scroll matches, so it must be genuine.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          79.8,
+          89.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "一段拓本：文徵明的题跋",
+          "en": "A stone rubbing of Wen Zhengming's colophon",
+          "sources": [
+            "colophons",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "这段黑底白字是拓本：文徵明的题跋被刻在石上，由章简甫刻，1532年藏于长洲陆氏的水镜堂。",
+            "en": "The black section is a rubbing: Wen Zhengming's colophon was carved in stone by Zhang Jianfu and kept at the Shuijing Hall of the Lu family of Changzhou (長洲), in 1532.",
+            "sources": [
+              "colophons",
+              "image"
+            ]
+          },
+          {
+            "zh": "文徵明说，怀素的字像散僧入圣，虽然狂怪怒张，但点画几乎都合乎法度。",
+            "en": "Wen Zhengming says Huaisu's writing is like a wandering monk entering sainthood: wild and fierce, yet hardly a stroke breaks the rules.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          89.3,
+          95.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "最后的题跋",
+          "en": "The last colophons",
+          "sources": [
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "高士奇1693年说，怀素的书法奇纵变化，超越前古，但细细按理推究，仍不出规矩法度。",
+            "en": "Gao Shiqi wrote in 1693 that Huaisu's writing, wild and changing beyond anything before it, still keeps within the rules when you study it closely.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "项元汴记下，此卷“其值千金”。",
+            "en": "Xiang Yuanbian noted its value: 'a thousand in gold'.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          95.5,
+          100
+        ]
       }
-    }
+    ]
   }
 }

@@ -135,6 +135,14 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-25"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/3614?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "alt": {
@@ -157,7 +165,166 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "老松与牧马人的帐篷",
+          "en": "An old pine and the herders' tent",
+          "sources": [
+            "wiki",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画卷右端是一棵老松，树下有牧马人的帐篷，几个人坐在地上休息。",
+            "en": "At the right end stands an old pine, with the herders' tent beneath it and men resting on the ground.",
+            "sources": [
+              "wiki",
+              "image"
+            ]
+          },
+          {
+            "zh": "台北故宫说，这是秋天放牧马群的情景。",
+            "en": "Taipei says it shows a herd being taken out to pasture in autumn.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "郎世宁的落款写明，此画作于雍正六年（1728年）仲春。",
+            "en": "Castiglione's signature dates the painting to mid-spring 1728.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ],
+        "at": [
+          3.6,
+          14.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "打滚、休息的马",
+          "en": "Horses at rest",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "马儿在草地上打滚、躺卧、低头吃草。",
+            "en": "Horses roll on the grass, lie down and graze.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，上百匹骏马姿态各异，悠闲地在草原和树林间活动。",
+            "en": "The museum says the hundred horses are shown in every kind of pose as they wander at leisure among the pastures and trees.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          14.0,
+          26.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "马群",
+          "en": "The main herd",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "中段马匹最多：有的吃草，有的相互嬉闹，远处牧马人正赶着一群马奔跑。",
+            "en": "Here the herd is thickest: horses graze and tussle, and in the distance herders drive a group at a gallop.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "马的大小随远近按比例变化。",
+            "en": "The horses grow smaller in proportion with distance.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          26.0,
+          50.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "老树林下",
+          "en": "Under the old trees",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "一片虬曲的老树林中，马儿在树下吃草，一个牧马人躺在地上，近处还有一匹马站在池塘里。",
+            "en": "In a grove of gnarled old trees, horses graze in the shade, a herder lies on the ground, and in front a horse stands in a pond.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方指出，树上也有多层堆叠颜料的处理，树木和山水的布置显出西洋绘画那种深远的空间。",
+            "en": "The museum points out layered pigments on the trees, and a placing of trees and landscape that gives the deep, atmospheric space of Western painting.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          50.0,
+          75.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "渡河",
+          "en": "Crossing the river",
+          "sources": [
+            "wiki",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "马群由右向左移动；到了左端，有三匹马已经过了河，其他的跟在后面。",
+            "en": "The herd moves from right to left; at the left end three horses have already crossed the river, and the rest follow.",
+            "sources": [
+              "wiki",
+              "image"
+            ]
+          },
+          {
+            "zh": "最远的景物用几乎透明的淡色画成。",
+            "en": "The farthest distance is painted in pale, almost transparent tones.",
+            "sources": [
+              "wiki"
+            ]
+          }
+        ],
+        "at": [
+          75.0,
+          96.6
+        ]
       }
-    }
+    ]
   }
 }

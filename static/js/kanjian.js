@@ -1,9 +1,13 @@
 /* Kànjiàn: handscroll viewer and read-aloud.
 
-   Every page works without this script. It adds two things on a work page:
+   Every page works without this script. It adds three things on a work page:
    - a handscroll opens at its right-hand end (where it starts) and can be dragged;
-   - "Read aloud" reads the introduction and the things to look for, using Ava
-     for English when it is installed and a Mandarin voice for Chinese. */
+   - a handscroll's parts can be stepped through one at a time, right to left, the
+     scroll moving to each part; dragging the scroll brings up the notes for the part
+     in view;
+   - "Read aloud" reads the introduction, then the scroll part by part as it unrolls,
+     then the rest, using Ava for English when it is installed and a Mandarin voice
+     for Chinese. */
 (function () {
   'use strict';
 
@@ -49,6 +53,112 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-scroll-start="right"]'), setUpScroll);
+
+  /* ---------- unrolling a handscroll part by part --------------------------------- */
+  function setUpUnroll(section) {
+    var parts = Array.prototype.slice.call(section.querySelectorAll('.unroll-part'));
+    if (!parts.length) { return null; }
+    var frame = document.querySelector('.viewer-frame[data-scroll-start]');
+    var canvas = frame && frame.querySelector('.viewer-canvas');
+    var img = canvas && canvas.querySelector('.viewer-image');
+    var mark = canvas && canvas.querySelector('.viewer-mark');
+    var count = section.querySelector('.unroll-count');
+    var nextButton = section.querySelector('[data-unroll="next"]');
+    var prevButton = section.querySelector('[data-unroll="prev"]');
+    var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // Where each part lies: [start, end] in percent of the image width from its right edge.
+    var spans = parts.map(function (li) {
+      var at = (li.getAttribute('data-at') || '').split(' ').map(Number);
+      return at.length === 2 && !isNaN(at[0]) && !isNaN(at[1]) ? at : null;
+    });
+    var current = -1;
+    var following = false;   // true while the visitor is moving the scroll themselves
+    var pending = false;
+
+    section.classList.add('is-stepping');
+    section.querySelector('.unroll-controls').hidden = false;
+
+    // A part's left and right edges in the frame's scrolling coordinates, in pixels.
+    function edges(span) {
+      var left = canvas.offsetLeft;
+      var width = img.offsetWidth;
+      return { right: left + width * (1 - span[0] / 100), left: left + width * (1 - span[1] / 100) };
+    }
+
+    function moveTo(span) {
+      if (!canvas || !span) { return; }
+      var e = edges(span);
+      var view = frame.clientWidth;
+      // A part narrower than the view is centred in it; a wider one starts at its right edge.
+      var target = e.right - e.left <= view ? (e.left + e.right - view) / 2 : e.right - view;
+      target = Math.max(0, Math.min(target, frame.scrollWidth - view));
+      following = false;
+      if (Math.abs(target - frame.scrollLeft) >= 2) {
+        frame.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+
+    function show(i, move) {
+      i = Math.max(0, Math.min(parts.length - 1, i));
+      if (i !== current) {
+        current = i;
+        parts.forEach(function (li, j) { li.classList.toggle('is-current', j === i); });
+        count.textContent = S.unroll_count.replace('{n}', i + 1).replace('{total}', parts.length);
+        prevButton.disabled = i === 0;
+        nextButton.disabled = i === parts.length - 1;
+        if (mark) {
+          mark.hidden = !spans[i];
+          if (spans[i]) {
+            mark.style.right = spans[i][0] + '%';
+            mark.style.width = (spans[i][1] - spans[i][0]) + '%';
+          }
+        }
+      }
+      if (move !== false) { moveTo(spans[i]); }
+    }
+
+    // The part under the middle of the view, keeping the current one while it is there.
+    function partInView() {
+      var centre = 100 * (1 - (frame.scrollLeft + frame.clientWidth / 2 - canvas.offsetLeft) / img.offsetWidth);
+      var best = -1;
+      var bestGap = Infinity;
+      spans.forEach(function (span, j) {
+        if (!span) { return; }
+        var gap = centre < span[0] ? span[0] - centre : Math.max(0, centre - span[1]);
+        if (gap === 0 && j === current) { gap = -1; }
+        if (gap < bestGap) { best = j; bestGap = gap; }
+      });
+      return best;
+    }
+
+    if (canvas) {
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (type) {
+        frame.addEventListener(type, function () { following = true; }, { passive: true });
+      });
+      frame.addEventListener('scroll', function () {
+        if (!following || pending) { return; }
+        pending = true;
+        window.requestAnimationFrame(function () {
+          pending = false;
+          var j = partInView();
+          if (j >= 0 && j !== current) { show(j, false); }
+        });
+      }, { passive: true });
+    }
+
+    nextButton.addEventListener('click', function () { show(current + 1); });
+    prevButton.addEventListener('click', function () { show(current - 1); });
+    show(0, false);
+    return {
+      showPart: function (li) {
+        var i = parts.indexOf(li);
+        if (i >= 0) { show(i); }
+      },
+    };
+  }
+
+  var unrollSection = document.querySelector('.unroll');
+  var unroll = unrollSection ? setUpUnroll(unrollSection) : null;
 
   /* ---------- read aloud ---------------------------------------------------- */
   var synth = window.speechSynthesis;
@@ -144,7 +254,12 @@
 
   function readAll() {
     var heading = document.querySelector('.work-header h1');
-    var items = [heading].concat(Array.prototype.slice.call(document.querySelectorAll('[data-read]')));
+    // The title and introduction first, then a scroll's parts as it unrolls, then the rest.
+    var all = Array.prototype.slice.call(document.querySelectorAll('[data-read]'));
+    var intro = all.filter(function (el) { return el.classList.contains('intro'); });
+    var tour = all.filter(function (el) { return !!el.closest('.unroll'); });
+    var rest = all.filter(function (el) { return intro.indexOf(el) < 0 && tour.indexOf(el) < 0; });
+    var items = [heading].concat(intro, tour, rest);
     var parts = [];
     items.forEach(function (el) { if (el) { parts = parts.concat(partsOf(el)); } });
     stop();
@@ -159,6 +274,8 @@
       if (i >= parts.length) { setReading(false); return; }
       var part = parts[i];
       part.element.classList.add('is-reading');
+      var scrollPart = unroll && part.element.closest('.unroll-part');
+      if (scrollPart) { unroll.showPart(scrollPart); }   // unroll the scroll to the part being read
       var utterance = new window.SpeechSynthesisUtterance(part.text);
       var voice = voiceFor(part.lang);
       var settled = false;

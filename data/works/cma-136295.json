@@ -159,7 +159,130 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "第一匹马：白额，两名马夫",
+          "en": "The first horse, with a white blaze and two grooms",
+          "sources": [
+            "museum",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "只有这第一匹额上有白斑的马由两名马夫照看，好像它的速度需要格外看管。",
+            "en": "Only this first horse, with its white blaze, has two grooms, as if its lightning speed needed extra watching.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "穿红袍的马夫牵着缰绳，另一人站在后面。",
+            "en": "A groom in red holds the lead; the other stands behind.",
+            "sources": [
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          21.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "第二匹：浅黄色的马",
+          "en": "The second horse, pale yellow",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "一名穿粉红袍的马夫牵着一匹浅黄色的马，马胸前挂着红缨。",
+            "en": "A groom in a pink robe leads a pale yellow horse with a red tassel at its chest.",
+            "sources": [
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          21.5,
+          37.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "第三匹：灰斑马，与画家的落款",
+          "en": "The third horse, dappled grey, and the painter's signature",
+          "sources": [
+            "image",
+            "insc"
+          ]
+        },
+        "text": [
+          {
+            "zh": "最后一匹是带斑点的灰马，穿灰袍的马夫在前面引路。",
+            "en": "Last comes a dappled grey, its groom in grey walking ahead.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "画末署名“月山道人”，钤“任氏子明”印。",
+            "en": "At the end of the painting he signed himself Yueshan Daoren, 'the Daoist of Moon Mountain', with a seal reading Ren shi Ziming.",
+            "sources": [
+              "insc",
+              "wiki",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          37.0,
+          58.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "王一瀛的题诗和题跋",
+          "en": "Wang Yiying's poem and colophon",
+          "sources": [
+            "insc"
+          ]
+        },
+        "text": [
+          {
+            "zh": "诗的开头说，前朝画马的，首推月山（任仁发）。",
+            "en": "The poem begins: 'As for painters of horses in the previous dynasty, surely the name of Yueshan must come first.'",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "王一瀛说，此画不久前归于桂山泉先生，请他题字；这首诗是他偶然在衡山（文徵明）的旧稿中读到的。",
+            "en": "Wang Yiying says the painting had lately come to Mr Gui Shanquan, who asked him to write on it, and that he had chanced on the poem in old manuscripts of Hengshan, that is Wen Zhengming.",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "跋写于壬子年六月，即1552年或1612年。",
+            "en": "It is dated to the sixth month of a renzi year, 1552 or 1612.",
+            "sources": [
+              "insc"
+            ]
+          }
+        ],
+        "at": [
+          58.5,
+          93.3
+        ]
       }
-    }
+    ]
   }
 }

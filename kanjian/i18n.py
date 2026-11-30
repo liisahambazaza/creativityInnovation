@@ -142,6 +142,26 @@ STRINGS: dict[str, dict[str, str]] = {
         "en": "Handscrolls are read from right to left. Scroll sideways to unroll it.",
     },
     "viewer_open_full": {"zh": "打开原尺寸图像", "en": "Open the full-size image"},
+    "unroll_heading": {"zh": "逐段展开", "en": "Unroll it part by part"},
+    "unroll_help": {
+        "zh": "下面按展开的顺序，从右到左，逐段说明这件手卷。",
+        "en": "The parts of this scroll, in the order it is unrolled, from right to left.",
+    },
+    "unroll_steps_hint": {
+        "zh": "用按钮一段一段地展开，或者直接拖动画卷，说明会跟着换。",
+        "en": "Step through with the buttons, or drag the scroll and the notes follow.",
+    },
+    "unroll_next": {"zh": "下一段", "en": "Next part"},
+    "unroll_prev": {"zh": "上一段", "en": "Previous part"},
+    "unroll_count": {"zh": "第 {n} 段，共 {total} 段", "en": "Part {n} of {total}"},
+    "unroll_not_shown": {
+        "zh": "这一部分不在本页的图像里。",
+        "en": "This part is not in the image shown on this page.",
+    },
+    "unroll_checked_on": {
+        "zh": "每一段的说明都对照所注出处核对过（{date}）。引文以馆方的释文为准；凡没有引用馆方译文的地方，题跋的英文翻译是本站的。",
+        "en": "Each part was checked against the sources it cites on {date}. Inscriptions follow the museum's transcriptions; where no museum translation is quoted, the English translation is ours.",
+    },
     "prev_work": {"zh": "上一件", "en": "Previous"},
     "next_work": {"zh": "下一件", "en": "Next"},
     "work_nav": {"zh": "其他作品", "en": "More works"},
@@ -185,8 +205,8 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "about_ai_heading": {"zh": "导读是谁写的", "en": "Who wrote the introductions"},
     "about_ai_text": {
-        "zh": "导读、“细看”、“评论家怎么说”和图像描述由 AI 协助撰写。每一句都注明出处：馆方的藏品记录和文章、作品上的题字、学术著作，或百科条目；找不到可靠出处的说法会被删去或改写。现代学者的观点以转述为主，只作简短引用；古代评论家的话可以直接引用。馆方说明原样引用。正式使用前，这些文字仍需由策展人或研究者审核。",
-        "en": "The introductions, 'Look closer' notes, 'What critics and historians say' and image descriptions were drafted with AI help. Every sentence cites its sources: the museum's record and essays, inscriptions on the work, scholarship, or encyclopedia entries. Claims without a reliable source are cut or rewritten. Modern scholars are mostly paraphrased, with only short quotations; traditional critics can be quoted directly. The museums' own texts are quoted as they are. Before real use, all of this still needs review by a curator or scholar.",
+        "zh": "导读、“细看”、“评论家怎么说”、手卷的逐段说明和图像描述由 AI 协助撰写。每一句都注明出处：馆方的藏品记录和文章、作品上的题字、学术著作，或百科条目；找不到可靠出处的说法会被删去或改写。现代学者的观点以转述为主，只作简短引用；古代评论家的话可以直接引用。馆方说明原样引用。正式使用前，这些文字仍需由策展人或研究者审核。",
+        "en": "The introductions, 'Look closer' notes, 'What critics and historians say', the part-by-part notes on handscrolls and the image descriptions were drafted with AI help. Every sentence cites its sources: the museum's record and essays, inscriptions on the work, scholarship, or encyclopedia entries. Claims without a reliable source are cut or rewritten. Modern scholars are mostly paraphrased, with only short quotations; traditional critics can be quoted directly. The museums' own texts are quoted as they are. Before real use, all of this still needs review by a curator or scholar.",
     },
     "about_add_heading": {"zh": "加入更多作品", "en": "Adding more works"},
     "about_add_text": {
@@ -199,7 +219,7 @@ STRINGS: dict[str, dict[str, str]] = {
 }
 
 # Text the browser script needs.
-JS_KEYS = ("read_aloud", "stop_reading", "no_speech")
+JS_KEYS = ("read_aloud", "stop_reading", "no_speech", "unroll_count")
 
 
 def t(key: str, lang: str, **values) -> str:

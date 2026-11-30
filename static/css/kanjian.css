@@ -14,6 +14,7 @@
   --focus: #1d4f91;
   --frame: #26231d;
   --frame-ink: #e8e2d4;
+  --mark: #f3d58a;
   --shadow: 0 1px 2px rgb(40 30 10 / 0.08), 0 6px 18px rgb(40 30 10 / 0.08);
   --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
     "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -189,7 +190,27 @@ main { display: block; }
   padding: 1.2rem 0;
 }
 .viewer--scroll .viewer-frame.is-dragging { cursor: grabbing; }
-.viewer--scroll .viewer-image { max-width: none; max-height: none; height: min(62vh, 34rem); margin: 0 1rem; }
+.viewer--scroll .viewer-frame { position: relative; }
+/* The image and, on a scroll with parts, a frame marking the part being shown. */
+.viewer-canvas {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.45);
+}
+.viewer--scroll .viewer-image { max-width: none; max-height: none; height: min(62vh, 34rem); box-shadow: none; }
+.viewer-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  border-top: 3px solid var(--mark);
+  border-bottom: 3px solid var(--mark);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.34);
+  transition: right 0.5s ease, width 0.5s ease;
+}
 .viewer-caption {
   max-width: var(--wide);
   margin: 0 auto;
@@ -202,6 +223,50 @@ main { display: block; }
 .viewer-caption a { color: var(--frame-ink); }
 .viewer-hint { font-weight: 700; }
 .viewer-credit { opacity: 0.85; }
+
+/* A handscroll's parts, under its image. Without the script they are one list;
+   with it, one part shows at a time and the buttons step through them. */
+.unroll { background: var(--frame); color: var(--frame-ink); border-top: 1px solid rgb(255 255 255 / 0.12); }
+.unroll-inner { max-width: var(--text); margin: 0 auto; padding: 0.4rem 1rem 1.3rem; }
+.unroll h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+  font-size: 1.2rem;
+  margin: 0.6rem 0 0.3rem;
+}
+.badge.badge--frame { border-color: var(--frame-ink); color: var(--frame-ink); }
+.unroll-help { font-size: 0.95rem; margin-bottom: 0.7rem; }
+.unroll-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.9rem; }
+.unroll-count { font-weight: 700; min-width: 7.5em; text-align: center; }
+.unroll-steps-hint { flex-basis: 100%; margin: 0; font-size: 0.88rem; }
+.button--frame { background: transparent; color: var(--frame-ink); border-color: var(--frame-ink); }
+.button--frame:hover { background: rgb(255 255 255 / 0.1); }
+.button--frame:disabled { border-style: dashed; cursor: default; background: transparent; }
+.button--frame:disabled span { visibility: hidden; }
+.unroll-parts { margin: 0; padding-left: 1.5rem; }
+.unroll-part { margin: 0 0 1.1rem; }
+.unroll-title { font-size: 1.1rem; margin: 0 0 0.3rem; }
+.unroll-text { margin: 0 0 0.4rem; }
+.unroll-note { margin: 0; font-size: 0.9rem; font-style: italic; }
+.unroll-checked { margin: 0.6rem 0 0; font-size: 0.85rem; }
+.unroll a { color: var(--frame-ink); }
+.unroll .is-reading { background: rgb(255 255 255 / 0.1); box-shadow: 0 0 0 0.35rem rgb(255 255 255 / 0.1); }
+.unroll.is-stepping .unroll-parts { list-style: none; padding-left: 0; }
+.unroll.is-stepping .unroll-part { display: none; margin: 0; min-height: 6.5rem; }
+.unroll.is-stepping .unroll-part.is-current { display: block; }
+/* On a phone, keep the scroll and the note for the part in view together. */
+@media (max-width: 40rem) {
+  .viewer--scroll .viewer-image { height: min(44vh, 34rem); }
+  .viewer--scroll .viewer-frame { padding: 0.8rem 0; }
+  .unroll-help { display: none; }
+  .unroll-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .unroll-controls[hidden] { display: none; }
+  .unroll-count { grid-column: 1 / -1; grid-row: 1; text-align: left; }
+  .unroll-steps-hint { grid-column: 1 / -1; }
+  .unroll-controls .button { justify-content: center; padding-inline: 0.6rem; }
+}
 
 .work-body { max-width: var(--text); margin: 0 auto; padding: 1.6rem 1rem 0; }
 .work-kicker { margin: 0 0 0.3rem; color: var(--seal); font-weight: 700; letter-spacing: 0.03em; font-size: 0.95rem; }
@@ -299,4 +364,5 @@ main { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .card-link { transition: none; }
   .card-link:hover { transform: none; }
+  .viewer-mark { transition: none; }
 }

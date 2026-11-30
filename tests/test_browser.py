@@ -17,7 +17,7 @@ from tests.conftest import ROOT
 
 pytestmark = pytest.mark.browser
 AXE = ROOT / "tests" / "vendor" / "axe.min.js"
-PAGES = ["/", "/?category=calligraphy", "/about", "/w/npm-1195", "/w/npm-1194", "/w/cma-136951", "/w/nope"]
+PAGES = ["/", "/?category=calligraphy", "/about", "/w/npm-1195", "/w/npm-1194", "/w/npm-3", "/w/met-39901", "/w/nope"]
 
 # A stand-in for the browser's voice: offers some voices, records what would be said,
 # and finishes each line quickly.
@@ -134,7 +134,7 @@ def test_pages_pass_the_axe_checker_and_load_cleanly(make_page, base_url, path, 
 
 
 @pytest.mark.parametrize("width", [320, 390, 1280])
-@pytest.mark.parametrize("path", ["/", "/about", "/w/npm-1195", "/w/npm-1194", "/w/npm-909"])
+@pytest.mark.parametrize("path", ["/", "/about", "/w/npm-1195", "/w/npm-1194", "/w/npm-909", "/w/npm-3"])
 def test_no_sideways_page_scrolling(make_page, base_url, path, width):
     page = make_page("en", width=width)
     page.goto(f"{base_url}{path}")
@@ -165,6 +165,56 @@ def test_handscroll_opens_at_its_right_hand_end_and_moves_with_arrow_keys(make_p
     page.locator(".viewer-frame").focus()
     page.keyboard.press("ArrowLeft")
     page.wait_for_function(f"{SCROLL_LEFT_OF_END} > 50")
+
+
+COUNT = "document.querySelector('.unroll-count').textContent"
+
+
+def unroll_ready(page):
+    page.wait_for_function("document.querySelector('.unroll').classList.contains('is-stepping')")
+
+
+def test_stepping_through_a_handscroll_moves_along_it(make_page, base_url):
+    page = make_page("en", width=1000)
+    page.goto(f"{base_url}/w/npm-3")
+    unroll_ready(page)
+    assert page.inner_text(".unroll-count") == "Part 1 of 14"
+    assert page.locator(".unroll-part.is-current").count() == 1
+    assert page.is_disabled("[data-unroll=prev]")
+    start = page.evaluate("document.querySelector('.viewer-frame').scrollLeft")
+    for _ in range(3):
+        page.click("[data-unroll=next]")
+    page.wait_for_function(f"{COUNT} === 'Part 4 of 14'")
+    assert "The father fell" in page.inner_text(".unroll-part.is-current")
+    # unrolling moves left along the scroll, and the frame marks the part
+    page.wait_for_function(f"document.querySelector('.viewer-frame').scrollLeft < {start} - 1000")
+    assert page.evaluate("document.querySelector('.viewer-mark').style.width") == "3%"
+    page.click("[data-unroll=prev]")
+    page.wait_for_function(f"{COUNT} === 'Part 3 of 14'")
+    assert page.errors == []
+
+
+def test_moving_the_scroll_brings_up_the_part_in_view(make_page, base_url):
+    page = make_page("en", width=1000)
+    page.goto(f"{base_url}/w/npm-3")
+    unroll_ready(page)
+    # as a visitor would: take hold of the scroll, then move it to the middle of the draft's ending
+    page.evaluate(
+        "(() => { const f = document.querySelector('.viewer-frame');"
+        " const c = f.querySelector('.viewer-canvas'); const img = c.querySelector('img');"
+        " f.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));"
+        " f.scrollLeft = c.offsetLeft + img.offsetWidth * (1 - 0.314) - f.clientWidth / 2; })()"
+    )
+    page.wait_for_function(f"{COUNT} === 'Part 5 of 14'")
+    assert "Alas, alas" in page.inner_text(".unroll-part.is-current")
+
+
+def test_handscroll_parts_read_as_a_list_without_javascript(make_page, base_url):
+    page = make_page("en", script=False)
+    page.goto(f"{base_url}/w/npm-3")
+    assert page.locator(".unroll-controls").is_hidden()
+    shown = page.locator(".unroll-part").evaluate_all("els => els.filter(e => e.offsetParent !== null).length")
+    assert shown == 14
 
 
 def test_work_page_reads_fully_without_javascript(make_page, base_url):
@@ -199,6 +249,24 @@ def test_read_aloud_uses_ava_for_english_and_mandarin_for_chinese_inside_it(make
     assert {s["voice"] for s in spoken if s["lang"].startswith("zh")} == {"Tingting"}
     # citation numbers are links on the page, never read out
     assert not any(s["text"].strip().replace(",", "").isdigit() for s in spoken)
+    assert page.errors == []
+
+
+def test_read_aloud_unrolls_a_handscroll_part_by_part(make_page, base_url):
+    page = make_page("en", width=1000, init=[FAKE_SPEECH])
+    page.goto(f"{base_url}/w/npm-3")
+    unroll_ready(page)
+    spoken = [s["text"] for s in read_aloud(page)]
+
+    def first(prefix):
+        return next(i for i, text in enumerate(spoken) if text.startswith(prefix))
+
+    # title, then the introduction, then the parts in the order the scroll unrolls, then the rest
+    assert spoken[0] == "Draft of a Requiem for My Nephew"
+    assert first("Yan Zhenqing was a model") < first("Frontispiece") < first("The draft begins")
+    assert first("The draft begins") < first("Wang Xuling's second note") < first("The crossed-out")
+    # the scroll followed the reading to its last part
+    assert page.inner_text(".unroll-count") == "Part 14 of 14"
     assert page.errors == []
 
 

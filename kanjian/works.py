@@ -4,11 +4,12 @@ A work file has two kinds of content, kept apart on purpose:
 
 * **museum data**: title, artist, period, medium, dimensions, the museum's own text and
   the image, written by the importers (``python -m kanjian.importers``) from open data;
-* **editorial**: what this project adds: a short introduction, things to look for and
-  what historians and critics have said, every statement citing its sources (drafted
-  with AI help, checked against those sources, not yet reviewed by a curator, and
-  labelled that way on the page); an image description, image choices, and
-  ``overrides`` that correct or translate museum fields. Importing never touches it.
+* **editorial**: what this project adds: a short introduction, things to look for,
+  what historians and critics have said and, for a handscroll, its parts in the order
+  it is unrolled, every statement citing its sources (drafted with AI help, checked
+  against those sources, not yet reviewed by a curator, and labelled that way on the
+  page); an image description, image choices, and ``overrides`` that correct or
+  translate museum fields. Importing never touches it.
 """
 
 from __future__ import annotations
@@ -166,6 +167,48 @@ def _statement(raw, where: str, sources: dict, problem) -> dict | None:
     return {**text, "sources": [s for s in cited if s not in unknown]}
 
 
+def _sections(raw_sections, work: dict, sources: dict, problem) -> list[dict]:
+    """A handscroll's parts in the order it is unrolled, from its right-hand end.
+
+    Each part has a sourced ``title``, sourced ``text`` and, when the part is in the
+    image on the page, ``at``: where it lies, as [start, end] in percent of the image's
+    width measured from the right-hand end (0 is the right edge, 100 the left edge).
+    A part that the photograph does not show (colophons left off it, say) has no ``at``.
+    """
+    parts: list[dict] = []
+    last_start = 0.0
+    for i, raw in enumerate(raw_sections or []):
+        where = f"part {i + 1} of the scroll"
+        if not isinstance(raw, dict):
+            problem(f"{where} should be an object with a title and text")
+            continue
+        title = _statement(raw.get("title"), f"{where} (its title)", sources, problem)
+        if title is None:
+            problem(f"{where} has no title")
+            continue
+        text = [
+            s
+            for j, item in enumerate(raw.get("text") or [])
+            if (s := _statement(item, f"{where}, sentence {j + 1}", sources, problem))
+        ]
+        at = raw.get("at")
+        span = None
+        if at is not None:
+            numbers = isinstance(at, list) and len(at) == 2 and all(isinstance(x, int | float) for x in at)
+            if not numbers or not 0 <= at[0] < at[1] <= 100:
+                problem(f"{where}: 'at' should be [start, end] in percent from the right-hand end, 0 to 100")
+            elif at[0] < last_start:
+                problem(f"{where} starts to the right of the part before it; list the parts right to left")
+            else:
+                span = [float(at[0]), float(at[1])]
+                last_start = span[0]
+        parts.append({"title": title, "text": text, "at": span})
+    if parts and work["format"] != "handscroll":
+        problem("only a handscroll is unrolled part by part; its parts are not shown", "warning")
+        return []
+    return parts
+
+
 def _load_editorial_text(work: dict, editorial: dict, problem) -> None:
     sources: dict[str, dict] = {}
     for key, raw in (editorial.get("sources") or {}).items():
@@ -212,10 +255,13 @@ def _load_editorial_text(work: dict, editorial: dict, problem) -> None:
             problem(f"view {i + 1} does not say whose view it is")
         views.append(view)
     work["views"] = views
+    work["sections"] = _sections(editorial.get("sections"), work, sources, problem)
 
-    # Number the sources in the order a reader meets them on the page.
+    # Number the sources in the order a reader meets them on the page: the parts of a
+    # scroll sit right under its image, before the introduction.
+    in_sections = [s for part in work["sections"] for s in (part["title"], *part["text"])]
     order: list[str] = []
-    for statement in [*work["intro"], *work["look_for"], *work["views"]]:
+    for statement in [*in_sections, *work["intro"], *work["look_for"], *work["views"]]:
         for key in statement["sources"]:
             if key not in order:
                 order.append(key)
@@ -230,9 +276,16 @@ def _load_editorial_text(work: dict, editorial: dict, problem) -> None:
             problem(f"source {key!r} is listed but nothing cites it", "warning")
 
     checked = editorial.get("checked") or {}
-    work["checked"] = {"on": str(checked.get("on") or ""), "note": _pair(checked.get("note"))}
+    work["checked"] = {
+        "on": str(checked.get("on") or ""),
+        # The parts of a scroll can be written later than the rest, and checked on their own date.
+        "sections_on": str(checked.get("sections_on") or checked.get("on") or ""),
+        "note": _pair(checked.get("note")),
+    }
     if (work["intro"] or work["look_for"] or work["views"]) and not work["checked"]["on"]:
         problem("the editorial text has not been checked against its sources yet (editorial.checked.on)")
+    if work["sections"] and not work["checked"]["sections_on"]:
+        problem("the scroll's parts have not been checked against their sources yet (editorial.checked.sections_on)")
     for lang in LANGS:
         if not any(s[lang] for s in work["intro"]):
             problem(f"no introduction in {lang} yet", "warning")
@@ -265,7 +318,8 @@ def main_cli(argv: list[str] | None = None) -> int:
 
     collection = load_collection(Path(args.data), Path(args.static))
     print(
-        f"{'Work':<13}{'Museum':<6}{'Period':<15}{'Title':<40}{'Intro':<7}{'Look':<5}{'Views':<6}{'Srcs':<5}Museum text"
+        f"{'Work':<13}{'Museum':<6}{'Period':<15}{'Title':<40}{'Intro':<7}{'Look':<5}{'Views':<6}{'Parts':<6}"
+        f"{'Srcs':<5}Museum text"
     )
     for w in collection.works:
         langs = "+".join(lang for lang in LANGS if w["museum_text"][lang]) or "none"
@@ -273,7 +327,7 @@ def main_cli(argv: list[str] | None = None) -> int:
         title = (w["title"]["en"] or w["title"]["zh"])[:38]
         print(
             f"{w['id']:<13}{w['museum']:<6}{str(w['period']):<15}{title:<40}{intro:<7}"
-            f"{len(w['look_for']):<5}{len(w['views']):<6}{len(w['sources']):<5}{langs}"
+            f"{len(w['look_for']):<5}{len(w['views']):<6}{len(w['sections']) or '-':<6}{len(w['sources']):<5}{langs}"
         )
     print(f"\n{len(collection.works)} works.")
     for item in collection.problems:

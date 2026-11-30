@@ -293,6 +293,7 @@ def create_app(data_dir: Path | None = None, static_dir: Path | None = None) -> 
                 "intro": work["intro"],
                 "look_for": work["look_for"],
                 "views": work["views"],
+                "sections": work["sections"],
                 "sources": work["sources"],
                 "alt": work["alt"],
             }

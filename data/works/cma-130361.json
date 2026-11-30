@@ -175,7 +175,192 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "开卷：开阔的水面",
+          "en": "The opening: open water",
+          "sources": [
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画卷从开阔的水面、低矮的山丘和远处的岸线开始。",
+            "en": "It opens on open water, low hills and a distant shore.",
+            "sources": [
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          21.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "群峰、寺院与小舟",
+          "en": "Peaks, a temple and a boat",
+          "sources": [
+            "image",
+            "api"
+          ]
+        },
+        "text": [
+          {
+            "zh": "一组陡峭的山峰拔地而起，山间藏着寺院楼阁，水上有一叶小舟。",
+            "en": "A cluster of steep peaks rises, with temple buildings among them and a small boat on the water below.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "1205年，金朝的王文蔚在题诗中写到“溪上数叶舟”，又写到“岩崦藏招提”，山坳里藏着寺院。",
+            "en": "Writing in 1205, under the Jin, Wang Wenwei's poem has 'boats float like leaves' on the river and 'behind a rock, a monastery is hidden'.",
+            "sources": [
+              "api"
+            ]
+          }
+        ],
+        "at": [
+          21.0,
+          36.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "村落与小路",
+          "en": "Villages and paths",
+          "sources": [
+            "image",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "山势稍缓，山脚下有树林、房舍和小路。",
+            "en": "The mountains ease off, with woods, houses and paths at their feet.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "馆方说，远处的景物也画满了细节：亭阁、村落和人的活动。",
+            "en": "The museum points out that even the distant lands are full of detail: pavilions, villages and people going about their lives.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          36.0,
+          50.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "第二道山脉",
+          "en": "The second range",
+          "sources": [
+            "image",
+            "api"
+          ]
+        },
+        "text": [
+          {
+            "zh": "第二组山峰绵延更长，中间有一座高耸的石峰。",
+            "en": "A second, longer range follows, with a tall pinnacle in its midst.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "同年李惠题诗：“前山后山互出没，山腰林樾相萦纡。”",
+            "en": "Li Hui, also writing in 1205: 'Front hills and back hills mutually run into each other, and at their waist level forests meet and tangle.'",
+            "sources": [
+              "api"
+            ]
+          }
+        ],
+        "at": [
+          50.5,
+          81.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "河谷与结尾",
+          "en": "The river valley at the end",
+          "sources": [
+            "image",
+            "api"
+          ]
+        },
+        "text": [
+          {
+            "zh": "最后是一段开阔的河谷和树木，山峦渐渐退远。",
+            "en": "It ends with an open river valley and trees, the hills drawing back into the distance.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "卷名里的“无尽”二字是张大千在二十世纪加上的；康里巎巎1332年的题跋只称它为《溪山图》。",
+            "en": "The words 'without End' in its title were added by Zhang Daqian in the twentieth century; in his colophon of 1332, Kangli Naonao called it simply Streams and Mountains.",
+            "sources": [
+              "api"
+            ]
+          }
+        ],
+        "at": [
+          81.5,
+          94.3
+        ]
+      },
+      {
+        "title": {
+          "zh": "画后的九段题跋",
+          "en": "Nine colophons after the painting",
+          "sources": [
+            "api",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画本身长两米多；连同题跋，整卷长十一米。",
+            "en": "The painting itself is just over two metres long; with its colophons the scroll is eleven metres.",
+            "sources": [
+              "museum"
+            ]
+          },
+          {
+            "zh": "画后接着九段题跋，从金朝1205年的两段，一直到十七世纪的王铎。",
+            "en": "Nine colophons follow, from two of 1205 under the Jin to one by Wang Duo in the seventeenth century.",
+            "sources": [
+              "api"
+            ]
+          },
+          {
+            "zh": "署名田獬的一位（馆方说这是外族的名字）怀疑这是郭熙的画：“郭熙虽老典型存。”",
+            "en": "Tian Xie, whose name the museum notes is foreign, wondered whether it was by Guo Xi: 'Guo Xi may be old, but his likeness is here.'",
+            "sources": [
+              "api"
+            ]
+          },
+          {
+            "zh": "王铎说，山势委折，笔墨无痕，宋画中也不多见，就像兵家中的韩信、白起。",
+            "en": "Wang Duo wrote that the mountains bend and fold with no trace of brush and ink, rare even among Song paintings, like the great generals Han Xin and Bai Qi.",
+            "sources": [
+              "api"
+            ]
+          }
+        ]
       }
-    }
+    ]
   }
 }

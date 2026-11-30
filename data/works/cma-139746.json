@@ -158,7 +158,115 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "画题与竹",
+          "en": "The title, and bamboo",
+          "sources": [
+            "insc",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画名“竹石幽兰”是赵孟頫自己题的。",
+            "en": "Zhao gave the painting its title himself: 竹石幽蘭.",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "几丛竹子从石后伸出，竹叶用迅疾的笔法画成。",
+            "en": "Clumps of bamboo lean out from behind the rock, drawn with a swift brush.",
+            "sources": [
+              "image",
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          11.0
+        ]
+      },
+      {
+        "title": {
+          "zh": "石头、兰草与赠语",
+          "en": "Rock, orchids and the dedication",
+          "sources": [
+            "insc",
+            "image"
+          ]
+        },
+        "text": [
+          {
+            "zh": "石头用干涩的“飞白”笔画勾出，兰草长在石下的阴处。",
+            "en": "The rock is outlined in chalky, dry 'flying white' strokes, and orchids grow in its shade.",
+            "sources": [
+              "museum",
+              "image"
+            ]
+          },
+          {
+            "zh": "左下角的题字写着“孟頫为善夫写”，善夫是顾信的号。",
+            "en": "The inscription at lower left reads 孟頫為善夫寫, 'Mengfu painted it for Shanfu', the literary name of Gu Xin.",
+            "sources": [
+              "insc"
+            ]
+          }
+        ],
+        "at": [
+          11.0,
+          20.5
+        ]
+      },
+      {
+        "title": {
+          "zh": "长长的题跋",
+          "en": "The long run of colophons",
+          "sources": [
+            "insc"
+          ]
+        },
+        "text": [
+          {
+            "zh": "画后接着二十八段题跋，写在九张纸上，从元代一直到明代；第十张纸是装裱师的记录。",
+            "en": "After the painting come twenty-eight colophons on nine sheets of paper, from the Yuan into the Ming, and a tenth sheet with the mounter's note.",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "最早的韩性和仇远与赵孟頫同时；后面许多题跋出自收藏家顾瑛的朋友，顾瑛在玉山的庄园里举行文人雅集。",
+            "en": "The first writers, Han Xing and Qiu Yuan, were Zhao's contemporaries; many of the rest were friends of Gu Ying, the second known collector, who hosted literary gatherings at his Yushan estate.",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "赵孟頫的儿子赵奕1351年恭敬地观看过此卷。",
+            "en": "Zhao's son Zhao Yi studied it respectfully in 1351.",
+            "sources": [
+              "insc"
+            ]
+          },
+          {
+            "zh": "1802年，嘉兴的徐曙东最后一次重新装裱此卷。",
+            "en": "In 1802 Xu Shudong of Jiaxing remounted the scroll for the last time.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          20.5,
+          100
+        ]
       }
-    }
+    ]
   }
 }

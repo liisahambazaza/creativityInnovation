@@ -37,10 +37,11 @@ def test_every_work_is_complete(collection, path):
     assert isinstance(work["year"], int), "a year is needed to place the work in time"
     assert work["intro"], "no introduction"
     assert work["checked"]["on"], "the editorial text has not been checked against sources"
+    in_parts = [s for part in work["sections"] for s in (part["title"], *part["text"])]
     for lang in LANGS:
         assert work["title"][lang], f"no {lang} title"
         assert work["alt"][lang], f"no {lang} image description"
-        for statement in [*work["intro"], *work["look_for"], *work["views"]]:
+        for statement in [*work["intro"], *work["look_for"], *work["views"], *in_parts]:
             assert statement[lang], f"a statement has no {lang} text"
             assert statement["sources"], f"a statement cites no source: {statement['en'][:60]}"
     for view in work["views"]:
@@ -254,3 +255,93 @@ def test_the_first_format_of_introduction_still_loads_but_fails_the_check(collec
     collection = load_one(collection_dir, with_editorial(sample_work, intro={"zh": "旧", "en": "Old"}))
     assert collection.works[0]["intro"][0]["en"] == "Old"
     assert any("cites no source" in str(p) for p in collection.errors)
+
+
+# --- the parts of a handscroll, in the order it is unrolled ---------------------------
+
+
+def part(at=(0, 20), title="Frontispiece", sources=("museum",), text=None):
+    p = {"title": statement(en=title, sources=sources), "text": [statement()] if text is None else text}
+    if at is not None:
+        p["at"] = list(at)
+    return p
+
+
+def as_handscroll(sample_work):
+    sample_work["format"] = "handscroll"
+    return sample_work
+
+
+def load_parts(collection_dir, sample_work, sections, **editorial):
+    work = with_editorial(as_handscroll(sample_work), intro=[statement()], sections=sections, **editorial)
+    return load_one(collection_dir, work)
+
+
+def test_every_handscroll_in_the_collection_is_unrolled_part_by_part(collection):
+    handscrolls = [w for w in collection.works if w["format"] == "handscroll"]
+    assert len(handscrolls) >= 10
+    for work in handscrolls:
+        assert work["sections"], f"{work['id']} has no parts"
+        assert work["checked"]["sections_on"], f"{work['id']}: its parts have not been checked"
+        starts = [p["at"][0] for p in work["sections"] if p["at"]]
+        assert starts == sorted(starts), f"{work['id']}: parts are not listed right to left"
+
+
+def test_parts_load_in_unrolling_order(collection_dir, sample_work):
+    sections = [part((0, 20)), part((20, 55), title="The painting"), part(None, title="Colophons")]
+    work = load_parts(collection_dir, sample_work, sections).works[0]
+    assert [p["title"]["en"] for p in work["sections"]] == ["Frontispiece", "The painting", "Colophons"]
+    assert work["sections"][1]["at"] == [20.0, 55.0]
+    assert work["sections"][2]["at"] is None, "a part the photograph does not show has no position"
+
+
+def test_a_sentence_in_a_part_needs_a_source(collection_dir, sample_work):
+    collection = load_parts(collection_dir, sample_work, [part(text=[statement(sources=())])])
+    assert any("part 1 of the scroll, sentence 1 cites no source" in str(p) for p in collection.errors)
+
+
+def test_the_title_of_a_part_needs_a_source_too(collection_dir, sample_work):
+    collection = load_parts(collection_dir, sample_work, [part(sources=())])
+    assert any("part 1 of the scroll (its title) cites no source" in str(p) for p in collection.errors)
+
+
+@pytest.mark.parametrize("at", [(30, 10), (0, 120), (-5, 10), ("a", 5), (10,)])
+def test_a_part_needs_a_sensible_position(collection_dir, sample_work, at):
+    collection = load_parts(collection_dir, sample_work, [part(at)])
+    assert any("'at' should be [start, end]" in str(p) for p in collection.errors)
+
+
+def test_parts_are_listed_from_right_to_left(collection_dir, sample_work):
+    collection = load_parts(collection_dir, sample_work, [part((40, 60)), part((10, 30), title="Earlier")])
+    assert any("starts to the right of the part before it" in str(p) for p in collection.errors)
+
+
+def test_parts_need_their_own_check_date_when_nothing_else_is_checked(collection_dir, sample_work):
+    work = with_editorial(as_handscroll(sample_work), sections=[part()])
+    work["editorial"].pop("checked")
+    collection = load_one(collection_dir, work)
+    assert any("parts have not been checked" in str(p) for p in collection.errors)
+
+
+def test_parts_can_be_checked_later_than_the_rest(collection_dir, sample_work):
+    work = load_parts(collection_dir, sample_work, [part()], checked={"on": "2026-11-24", "sections_on": "2026-11-30"})
+    assert work.errors == []
+    assert work.works[0]["checked"] == {"on": "2026-11-24", "sections_on": "2026-11-30", "note": {"zh": "", "en": ""}}
+
+
+def test_only_a_handscroll_is_unrolled(collection_dir, sample_work):
+    work = with_editorial(sample_work, intro=[statement()], sections=[part()])  # a hanging scroll
+    collection = load_one(collection_dir, work)
+    assert collection.works[0]["sections"] == []
+    assert any("only a handscroll is unrolled" in str(p) and p.level == "warning" for p in collection.problems)
+
+
+def test_sources_cited_in_the_parts_are_numbered_first(collection_dir, sample_work):
+    sources = {
+        "a": {"kind": "encyclopedia", "title": "A", "url": "https://a.example"},
+        "b": {"kind": "inscription", "title": "B"},
+    }
+    work = with_editorial(
+        as_handscroll(sample_work), intro=[statement(sources=("a",))], sections=[part(sources=("b",))], sources=sources
+    )
+    assert [s["key"] for s in load_one(collection_dir, work).works[0]["sources"]] == ["b", "museum", "a"]

@@ -4,8 +4,10 @@
 <article class="work" data-work="{{ work.id }}">
   <figure class="viewer{% if view.scroll %} viewer--scroll{% endif %}" aria-label="{{ t('viewer_label') }}">
     <div class="viewer-frame"{% if view.scroll %} tabindex="0" data-scroll-start="right"{% endif %}>
-      <img class="viewer-image" src="{{ view.image_url }}" alt="{{ work.alt[lang] or show(work.title)|striptags }}"
-           width="{{ work.image.width }}" height="{{ work.image.height }}">
+      {% if view.scroll %}<div class="viewer-canvas">{% endif %}
+        <img class="viewer-image" src="{{ view.image_url }}" alt="{{ work.alt[lang] or show(work.title)|striptags }}"
+             width="{{ work.image.width }}" height="{{ work.image.height }}">
+      {% if view.scroll %}{% if work.sections %}<div class="viewer-mark" hidden></div>{% endif %}</div>{% endif %}
     </div>
     <figcaption class="viewer-caption">
       {% if view.scroll %}<span class="viewer-hint">{{ t('viewer_handscroll_hint') }}</span>{% endif %}
@@ -13,6 +15,33 @@
       <span class="viewer-credit">{{ view.credit }}</span>
     </figcaption>
   </figure>
+
+  {% if work.sections %}
+  <section class="unroll" aria-labelledby="unroll-h">
+    <div class="unroll-inner">
+      <h2 id="unroll-h">{{ t('unroll_heading') }} <span class="badge badge--frame">{{ t('ai_badge') }}</span></h2>
+      <p class="unroll-help">{{ t('unroll_help') }}</p>
+      <div class="unroll-controls" hidden>
+        <button type="button" class="button button--frame" data-unroll="next"><span aria-hidden="true">←</span> {{ t('unroll_next') }}</button>
+        <span class="unroll-count" aria-live="polite"></span>
+        <button type="button" class="button button--frame" data-unroll="prev">{{ t('unroll_prev') }} <span aria-hidden="true">→</span></button>
+        <p class="unroll-steps-hint">{{ t('unroll_steps_hint') }}</p>
+      </div>
+      <ol class="unroll-parts">
+        {% for part in work.sections %}
+        <li class="unroll-part" id="part-{{ loop.index }}"{% if part.at %} data-at="{{ part.at[0] }} {{ part.at[1] }}"{% endif %}>
+          <h3 class="unroll-title" data-read>{{ show(part.title) }}{{ cite(part.title, work) }}</h3>
+          {% if part.text %}
+          <p class="unroll-text" data-read>{% for s in part.text %}{{ show(s) }}{{ cite(s, work) }}{% if lang == 'en' and not loop.last %} {% endif %}{% endfor %}</p>
+          {% endif %}
+          {% if not part.at %}<p class="unroll-note">{{ t('unroll_not_shown') }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% if work.checked.sections_on %}<p class="unroll-checked">{{ t('unroll_checked_on', date=work.checked.sections_on) }}</p>{% endif %}
+    </div>
+  </section>
+  {% endif %}
 
   <div class="work-body">
     <header class="work-header">

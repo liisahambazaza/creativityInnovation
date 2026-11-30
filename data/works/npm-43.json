@@ -127,6 +127,22 @@
         "publisher": "Wikipedia",
         "author": "",
         "accessed": "2026-11-25"
+      },
+      "colophons": {
+        "kind": "inscription",
+        "title": "題跋資料、印記資料: the inscriptions, colophons and seals on the scroll, as transcribed in the museum's record",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/43?dep=P&mode=full",
+        "publisher": "National Palace Museum, Taipei",
+        "author": "",
+        "accessed": "2026-11-30"
+      },
+      "poem": {
+        "kind": "inscription",
+        "title": "松風閣 (黃庭堅): the text of the poem, with traditional notes",
+        "url": "https://zh.wikisource.org/wiki/%E6%9D%BE%E9%A2%A8%E9%96%A3_%28%E9%BB%83%E5%BA%AD%E5%A0%85%29",
+        "publisher": "Wikisource",
+        "author": "",
+        "accessed": "2026-11-30"
       }
     },
     "alt": {
@@ -146,7 +162,206 @@
       "note": {
         "zh": "每一句都对照所注出处核对过；找不到可靠出处的说法已删去或改写。",
         "en": "Every sentence was checked against the sources it cites; claims without a reliable source were cut or rewritten."
+      },
+      "sections_on": "2026-11-30"
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "诗题与开篇",
+          "en": "The title and the opening lines",
+          "sources": [
+            "image",
+            "poem"
+          ]
+        },
+        "text": [
+          {
+            "zh": "卷首写着诗题“松风阁”。",
+            "en": "It opens with the poem's title, 松風閣, the Hall of Wind and Pines.",
+            "sources": [
+              "image"
+            ]
+          },
+          {
+            "zh": "开头三句：“依山筑阁见平川，夜阑箕斗插屋椽，我来名之意适然。”",
+            "en": "The first lines: 'A hall built against the hill looks out on the plain; late at night the Winnowing Basket and the Dipper pierce its rafters. I came and named it, as felt right.'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "这卷字写在不易吸墨的砑花粉笺上，笔力仍然劲健。",
+            "en": "It is written on joined sheets of paper with pressed designs that did not take the ink well, yet the brushwork is still strong.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          0,
+          17.4
+        ]
+      },
+      {
+        "title": {
+          "zh": "老松与风",
+          "en": "Old pines and wind",
+          "sources": [
+            "poem"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“老松魁梧数百年，斧斤所赦今参天。风鸣娲皇五十弦，洗耳不须菩萨泉。”",
+            "en": "'Old pines, stalwart for centuries, spared by the axe, now reach the sky. The wind plays Nüwa's fifty strings: no need of the Bodhisattva Spring to wash my ears.'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "旧注说，菩萨泉在寒溪西边几百步的西山寺，泉水色白而甘。",
+            "en": "An old note says the Bodhisattva Spring rose a few hundred paces west of Cold Creek, at the West Mountain Temple, its water white and sweet.",
+            "sources": [
+              "poem"
+            ]
+          }
+        ],
+        "at": [
+          17.4,
+          32.9
+        ]
+      },
+      {
+        "title": {
+          "zh": "朋友、酒和夜雨",
+          "en": "Friends, wine and night rain",
+          "sources": [
+            "poem"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“嘉二三子甚好贤，力贫买酒醉此筵。夜雨鸣廊到晓悬，相看不归卧僧毡。”",
+            "en": "'Two or three good friends who love fine company spend what little they have on wine for this feast. Rain drums on the gallery till dawn; we look at each other and stay, sleeping on the monks' felt.'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "细看卷上：黄庭坚把“二三”写成了“三二”，旧注已经指出这是倒置。",
+            "en": "Look closely: on the scroll Huang wrote 三二 for 二三, a reversal the old notes point out.",
+            "sources": [
+              "poem",
+              "image"
+            ]
+          }
+        ],
+        "at": [
+          32.9,
+          46.6
+        ]
+      },
+      {
+        "title": {
+          "zh": "泉水、山光与炊烟",
+          "en": "Springs, sunlight and kitchen smoke",
+          "sources": [
+            "poem"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“泉枯石燥复潺湲，山川光辉为我妍。野僧早饥不能饘，晓见寒溪有炊烟。”",
+            "en": "'The dry spring over parched rocks runs again; the hills and rivers shine for me. The country monks are hungry, with no gruel; at dawn, cooking smoke over Cold Creek.'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "旧注说，原帖上有一个“早”字被点去了。",
+            "en": "An old note says that on the original one character, 早, is dotted out.",
+            "sources": [
+              "poem"
+            ]
+          }
+        ],
+        "at": [
+          46.6,
+          61.8
+        ]
+      },
+      {
+        "title": {
+          "zh": "怀念苏轼",
+          "en": "Su Shi is gone",
+          "sources": [
+            "poem",
+            "museum"
+          ]
+        },
+        "text": [
+          {
+            "zh": "“东坡道人已沉泉，张侯何时到眼前？钓台惊涛可昼眠，怡亭看篆蛟龙缠。安得此身脱拘挛，舟载诸友长周旋。”",
+            "en": "'The Daoist of Dongpo has gone beneath the springs; when will Lord Zhang come before my eyes? At Fishing Terrace one could nap through the crashing waves; at Yi Pavilion, seal script coiled like dragons. How can I break free of these fetters, and sail with my friends, roaming for ever?'",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "旧注说，苏轼在七月死于常州；“张侯”指张文潜。",
+            "en": "The old notes say that Su Shi had died at Changzhou in the seventh month, and that Lord Zhang is Zhang Wenqian.",
+            "sources": [
+              "poem"
+            ]
+          },
+          {
+            "zh": "台北故宫说，写到前一年去世的苏轼时，他心情激动，笔力格外凝重，字也更加倾侧。",
+            "en": "Taipei says that where he mentions Su Shi, who had died the year before, his feeling shows: the brushwork grows heavier and the characters lean more.",
+            "sources": [
+              "museum"
+            ]
+          }
+        ],
+        "at": [
+          61.8,
+          87.2
+        ]
+      },
+      {
+        "title": {
+          "zh": "诗后的题跋",
+          "en": "The colophons after the poem",
+          "sources": [
+            "museum",
+            "colophons"
+          ]
+        },
+        "text": [
+          {
+            "zh": "台北故宫记录，诗后接着四米多长的拖尾，上面是宋元人的题跋。",
+            "en": "Taipei records more than four metres of colophons after the poem, by writers of the Song and Yuan.",
+            "sources": [
+              "museum",
+              "colophons"
+            ]
+          },
+          {
+            "zh": "最早的一段是向冰1212年写的：此诗是黄庭坚晚年所作，笔墨不太相称，年久光彩稍退，但书法俱在，介于王羲之、王献之父子之间。",
+            "en": "The earliest, by Xiang Bing in 1212, says this was written in Huang's late years; brush and ink were not well matched and the lustre has faded with age, but the method is all there, ranking between Wang Xizhi and his son Xianzhi.",
+            "sources": [
+              "colophons"
+            ]
+          },
+          {
+            "zh": "1323年李泂、还有冯子振，都奉皇姊大长公主之命题写；王约写道：“千古说苏黄。”",
+            "en": "Li Jiong in 1323, and Feng Zizhen, wrote at the command of the Grand Princess, the emperor's elder sister; Wang Yue wrote that 'for a thousand years people will speak of Su and Huang'.",
+            "sources": [
+              "colophons"
+            ]
+          }
+        ]
       }
-    }
+    ]
   }
 }
