@@ -220,10 +220,9 @@ def test_unknown_work_is_a_friendly_404(client):
     assert "Page not found" in html(response)
 
 
-def test_about_page_explains_sources_and_beijing(client):
+def test_about_page_explains_sources_and_licences(client):
     page = html(client.get("/about?lang=en"))
     assert "CC BY 4.0" in page and "CC0" in page
-    assert "Palace Museum in Beijing" in page
 
 
 @pytest.mark.parametrize(

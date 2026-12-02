@@ -246,14 +246,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "zh": "克利夫兰艺术博物馆：开放获取 API，CC0（公共领域）。",
         "en": "The Cleveland Museum of Art: its Open Access API, CC0 (public domain).",
     },
-    "about_beijing_heading": {
-        "zh": "为什么没有北京故宫的作品",
-        "en": "Why there is nothing from the Palace Museum in Beijing",
-    },
-    "about_beijing_text": {
-        "zh": "北京故宫博物院的数字文物库只供个人研究浏览，未经书面许可不得转载或批量获取。在得到许可之前，本站不收录那里的图像。",
-        "en": "The Palace Museum in Beijing makes its digital collection available for personal study only, and does not allow reuse or automated collection without written permission. Until that permission is given, this site does not include its images.",
-    },
     "about_ai_heading": {"zh": "导读是谁写的", "en": "Who wrote the introductions"},
     "about_ai_text": {
         "zh": "导读、“细看”、“评论家怎么说”、手卷的逐段说明和图像描述由 AI 协助撰写。每一句都注明出处：馆方的藏品记录和文章、作品上的题字、学术著作，或百科条目；找不到可靠出处的说法会被删去或改写。现代学者的观点以转述为主，只作简短引用；古代评论家的话可以直接引用。馆方说明原样引用。正式使用前，这些文字仍需由策展人或研究者审核。",
