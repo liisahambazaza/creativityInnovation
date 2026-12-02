@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from app import LEGACY_CODES, create_app, mark_chinese
+from app import HOME_FEATURED, LEGACY_CODES, create_app, mark_chinese
+from kanjian import i18n
 from kanjian.works import load_collection
 from tests.conftest import DATA, STATIC
 
@@ -42,26 +43,85 @@ def test_language_links_keep_the_page(client):
     assert 'href="/w/npm-1195?lang=zh"' in page
 
 
+# --- home screen -------------------------------------------------------------------
+
+
+def test_home_screen_leads_into_the_gallery_and_says_why(client):
+    page = html(client.get("/?lang=en"))
+    assert '<h1 class="home-title" id="home-title">' in page
+    assert 'href="/gallery"' in page and 'href="/about#why"' in page
+    assert f"{len(WORK_IDS)} works · 5 dynasties · 3 museums" in page
+
+
+def test_home_screen_hangs_a_painting_with_its_credit_line(client):
+    page = html(client.get("/?lang=en"))
+    assert 'class="home-hero-image" src="/static/img/works/npm-1195.jpg"' in page
+    assert 'alt="A tall hanging scroll: a huge, dark cliff face' in page
+    assert (
+        "Travelers Among Mountains and Streams The National Palace Museum, Taipei, CC BY 4.0 @ www.npm.gov.tw" in page
+    )
+
+
+def test_home_screen_suggests_works_and_walks_through_the_dynasties(client):
+    page = html(client.get("/?lang=en"))
+    for work_id in HOME_FEATURED:
+        assert f'href="/w/{work_id}"' in page
+    links = [f'href="/gallery#era-{era}"' for era in ("tang", "song", "yuan", "ming", "qing")]
+    assert all(link in page for link in links)
+    assert [page.index(link) for link in links] == sorted(page.index(link) for link in links)
+    assert 'href="/gallery#era-other"' not in page  # every work here is placed in a dynasty
+
+
+def test_home_screen_with_an_empty_collection(collection_dir):
+    data, static, _ = collection_dir
+    response = create_app(data_dir=data, static_dir=static).test_client().get("/?lang=en")
+    assert response.status_code == 200
+    assert "home-hero-art" not in html(response)
+
+
+def test_only_the_home_screen_has_a_loading_screen(client):
+    assert '<html lang="en" data-lang="en" data-loader>' in html(client.get("/?lang=en"))
+    for path in ("/gallery", "/about", "/w/npm-1195", "/nope"):
+        page = html(client.get(path))
+        assert "data-loader" not in page and 'class="loader"' not in page, path
+
+
+def test_navigation_marks_where_you_are(client):
+    assert 'href="/" aria-current="page"' in html(client.get("/?lang=en"))
+    assert 'href="/gallery" aria-current="page"' in html(client.get("/gallery?lang=en"))
+    assert 'href="/gallery" aria-current="true"' in html(client.get("/w/npm-1195?lang=en"))
+    assert 'href="/about" aria-current="page"' in html(client.get("/about?lang=en"))
+
+
 # --- gallery -----------------------------------------------------------------------
 
 
 def test_gallery_lists_every_work_grouped_by_dynasty(client):
-    page = html(client.get("/?lang=en"))
+    page = html(client.get("/gallery?lang=en"))
     for work_id in WORK_IDS:
         assert f'href="/w/{work_id}"' in page
     assert page.index('id="era-tang"') < page.index('id="era-song"') < page.index('id="era-yuan"')
-    assert "13 works" in page or f"{len(WORK_IDS)} works" in page
+    assert f"{len(WORK_IDS)} works" in page
+    assert '<a href="#era-qing">Qing</a>' in page
 
 
 def test_gallery_filter_shows_only_that_category(client):
-    page = html(client.get("/?category=calligraphy&lang=en"))
+    page = html(client.get("/gallery?category=calligraphy&lang=en"))
     assert 'href="/w/npm-14901"' in page  # Huaisu
     assert 'href="/w/npm-1195"' not in page  # Fan Kuan, a painting
     assert 'aria-current="true">Calligraphy' in page
+    shown = page.count('<li class="card')
+    assert f"{shown} works" in page and 0 < shown < len(WORK_IDS)  # the count is of what is shown
 
 
 def test_unknown_filter_shows_everything(client):
-    assert html(client.get("/?category=sculpture")).count('class="card') >= len(WORK_IDS)
+    assert html(client.get("/gallery?category=sculpture")).count('class="card') >= len(WORK_IDS)
+
+
+def test_old_gallery_links_still_work(client):
+    response = client.get("/?category=calligraphy")
+    assert response.status_code == 301
+    assert response.headers["Location"].endswith("/gallery?category=calligraphy")
 
 
 # --- work pages ------------------------------------------------------------------
@@ -164,6 +224,28 @@ def test_about_page_explains_sources_and_beijing(client):
     page = html(client.get("/about?lang=en"))
     assert "CC BY 4.0" in page and "CC0" in page
     assert "Palace Museum in Beijing" in page
+
+
+@pytest.mark.parametrize(
+    "lang, heading, opening",
+    [
+        (
+            "en",
+            "Why I made this",
+            "I made Kànjiàn out of an interest in how AI can be woven into the way we experience art",
+        ),
+        ("zh", "我为什么做这个网站", "我做“看见”，是出于对一个问题的兴趣：AI 怎样融入我们欣赏艺术的方式"),
+    ],
+)
+def test_about_page_says_why_it_was_made_first(client, lang, heading, opening):
+    page = html(client.get(f"/about?lang={lang}"))
+    assert f'<h2 id="why-h">{heading}</h2>' in page and 'id="why"' in page
+    assert opening in page
+    assert (
+        page.index(heading)
+        < page.index(i18n.t("about_ai_heading", lang))
+        < page.index(i18n.t("about_sources_heading", lang))
+    )
 
 
 # --- security headers --------------------------------------------------------------

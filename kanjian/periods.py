@@ -17,6 +17,8 @@ PERIODS: dict[str, tuple[str, str, int, int, str]] = {
 
 # Gallery sections, oldest first.
 ERAS = ("tang", "song", "yuan", "ming", "qing", "other")
+# One character for each, shown large beside its name on the home screen and in the gallery.
+GLYPHS = {"tang": "唐", "song": "宋", "yuan": "元", "ming": "明", "qing": "清", "other": "其"}
 
 # Longest names first, so 北宋 is found before 宋.
 _ZH_ORDER = sorted(PERIODS, key=lambda k: -len(PERIODS[k][0]))

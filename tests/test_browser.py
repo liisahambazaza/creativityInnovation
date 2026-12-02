@@ -1,5 +1,5 @@
-"""The app in a real browser: page quality checks, phone layout, the handscroll viewer
-and read-aloud.
+"""The app in a real browser: page quality checks, phone layout, the loading screen,
+the handscroll viewer and read-aloud.
 
 Uses the Google Chrome installed on this computer (no extra download). If it
 cannot be started, these tests are skipped rather than failed; the checks
@@ -17,7 +17,18 @@ from tests.conftest import ROOT
 
 pytestmark = pytest.mark.browser
 AXE = ROOT / "tests" / "vendor" / "axe.min.js"
-PAGES = ["/", "/?category=calligraphy", "/about", "/w/npm-1195", "/w/npm-1194", "/w/npm-3", "/w/met-39901", "/w/nope"]
+PAGES = [
+    "/",
+    "/gallery",
+    "/gallery?category=calligraphy",
+    "/about",
+    "/w/npm-1195",
+    "/w/npm-1194",
+    "/w/npm-3",
+    "/w/met-39901",
+    "/w/nope",
+]
+LOADING = "document.documentElement.classList.contains('is-loading')"
 
 # A stand-in for the browser's voice: offers some voices, records what would be said,
 # and finishes each line quickly.
@@ -83,11 +94,12 @@ def browser():
 def make_page(browser):
     contexts = []
 
-    def make(lang="en", width=390, script=True, init: list[str] | None = None):
+    def make(lang="en", width=390, script=True, init: list[str] | None = None, still=False):
         ctx = browser.new_context(
             viewport={"width": width, "height": 844},
             locale="en-US" if lang == "en" else "zh-CN",
             java_script_enabled=script,
+            reduced_motion="reduce" if still else "no-preference",
             bypass_csp=True,  # only so axe can be injected; the app itself never needs it
         )
         contexts.append(ctx)
@@ -118,6 +130,11 @@ def make_page(browser):
         ctx.close()
 
 
+def settle(page):
+    """Wait for the home screen's loading screen, if it is showing, to clear."""
+    page.wait_for_function(f"!{LOADING}", timeout=8_000)
+
+
 # --- page quality and layout ---------------------------------------------------------
 
 
@@ -126,6 +143,7 @@ def make_page(browser):
 def test_pages_pass_the_axe_checker_and_load_cleanly(make_page, base_url, path, lang):
     page = make_page(lang)
     page.goto(f"{base_url}{path}")
+    settle(page)
     page.add_script_tag(path=str(AXE))
     result = page.evaluate("axe.run(document, { resultTypes: ['violations'] })")
     problems = [f"{v['id']} ({v['impact']}): {v['help']} — {len(v['nodes'])} element(s)" for v in result["violations"]]
@@ -134,7 +152,7 @@ def test_pages_pass_the_axe_checker_and_load_cleanly(make_page, base_url, path, 
 
 
 @pytest.mark.parametrize("width", [320, 390, 1280])
-@pytest.mark.parametrize("path", ["/", "/about", "/w/npm-1195", "/w/npm-1194", "/w/npm-909", "/w/npm-3"])
+@pytest.mark.parametrize("path", ["/", "/gallery", "/about", "/w/npm-1195", "/w/npm-1194", "/w/npm-909", "/w/npm-3"])
 def test_no_sideways_page_scrolling(make_page, base_url, path, width):
     page = make_page("en", width=width)
     page.goto(f"{base_url}{path}")
@@ -142,13 +160,59 @@ def test_no_sideways_page_scrolling(make_page, base_url, path, width):
     assert overflow <= 0, f"{path} is {overflow}px wider than a {width}px screen"
 
 
-def test_every_gallery_image_loads(make_page, base_url):
+@pytest.mark.parametrize("path", ["/", "/gallery"])
+def test_every_image_on_the_home_screen_and_in_the_gallery_loads(make_page, base_url, path):
     page = make_page("en", width=1280)
-    page.goto(f"{base_url}/")
+    page.goto(f"{base_url}{path}")
     page.evaluate("Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode(); }))")
     broken = page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
     assert broken == []
     assert page.errors == []
+
+
+# --- loading screen and home screen ----------------------------------------------------
+
+
+def test_arriving_shows_the_loading_screen_then_the_home_screen(make_page, base_url):
+    page = make_page("en", width=1280)
+    page.goto(f"{base_url}/", wait_until="domcontentloaded")
+    assert page.evaluate(LOADING)
+    assert page.locator(".loader").is_visible()
+    settle(page)
+    assert page.locator(".loader").is_hidden()
+    assert page.locator(".home-title").is_visible()
+    assert page.locator(".home-hero-image").is_visible()
+    assert page.errors == []
+
+
+def test_coming_back_to_the_home_screen_skips_the_loading_screen(make_page, base_url):
+    page = make_page("en", width=1280)
+    page.goto(f"{base_url}/gallery")
+    page.click(".site-nav a[href='/']")
+    page.wait_for_url(f"{base_url}/")
+    assert not page.evaluate(LOADING)
+    assert page.locator(".home-title").is_visible()
+
+
+def test_a_click_skips_the_loading_screen(make_page, base_url):
+    page = make_page("en", width=1280)
+    page.goto(f"{base_url}/", wait_until="domcontentloaded")
+    page.mouse.click(20, 20)
+    page.wait_for_function(f"!{LOADING}", timeout=1_500)
+
+
+def test_loading_screen_is_brief_and_still_with_reduced_motion(make_page, base_url):
+    page = make_page("en", width=1280, still=True)
+    page.goto(f"{base_url}/", wait_until="domcontentloaded")
+    assert page.evaluate("getComputedStyle(document.querySelector('.loader-seal')).animationName") == "none"
+    page.wait_for_function(f"!{LOADING}", timeout=2_500)
+
+
+def test_without_javascript_there_is_no_loading_screen(make_page, base_url):
+    page = make_page("en", script=False)
+    page.goto(f"{base_url}/")
+    assert page.locator(".loader").is_hidden()
+    assert page.locator(".home-title").is_visible()
 
 
 # --- handscroll viewer -------------------------------------------------------------

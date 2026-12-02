@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ html_lang }}" data-lang="{{ lang }}">
+<html lang="{{ html_lang }}" data-lang="{{ lang }}"{% block html_attrs %}{% endblock %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,20 +8,24 @@
   <meta name="description" content="{{ t('tagline') }}">
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/kanjian.css') }}">
+  <script src="{{ url_for('static', filename='js/boot.js') }}"></script>
   <script src="{{ url_for('static', filename='js/kanjian.js') }}" defer></script>
 </head>
 <body>
+  {% block loader %}{% endblock %}
   <a class="skip-link" href="#main">{{ t('skip') }}</a>
 
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="{{ url_for('home') }}" aria-label="看见 Kànjiàn, {{ t('home') }}">
+        <span class="brand-seal" aria-hidden="true">见</span>
         <span class="brand-zh" lang="zh">看见</span>
         <span class="brand-en">Kànjiàn</span>
       </a>
       <nav class="site-nav" aria-label="{{ t('main_nav') }}">
         <ul>
-          <li><a href="{{ url_for('home') }}"{% if request.endpoint in ('home', 'work') %} aria-current="page"{% endif %}>{{ t('nav_gallery') }}</a></li>
+          <li><a href="{{ url_for('home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>{{ t('nav_home') }}</a></li>
+          <li><a href="{{ url_for('gallery') }}"{% if request.endpoint == 'gallery' %} aria-current="page"{% elif request.endpoint == 'work' %} aria-current="true"{% endif %}>{{ t('nav_gallery') }}</a></li>
           <li><a href="{{ url_for('about') }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>{{ t('nav_about') }}</a></li>
         </ul>
       </nav>
@@ -39,7 +43,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>{{ t('footer_note') }} <a href="{{ url_for('about') }}">{{ t('nav_about') }}</a></p>
+    <div class="site-footer-inner">
+      <p class="footer-brand"><span class="brand-seal" aria-hidden="true">见</span> <span lang="zh">看见</span> Kànjiàn</p>
+      <p class="footer-note">{{ t('footer_note') }}</p>
+      <p class="footer-links">
+        <a href="{{ url_for('home') }}">{{ t('nav_home') }}</a>
+        <a href="{{ url_for('gallery') }}">{{ t('nav_gallery') }}</a>
+        <a href="{{ url_for('about') }}">{{ t('nav_about') }}</a>
+      </p>
+    </div>
   </footer>
 
   <script type="application/json" id="kj-strings">{{ js_strings|tojson }}</script>

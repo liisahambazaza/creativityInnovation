@@ -26,6 +26,10 @@ DEFAULT_PORT = 8000
 LEGACY_CODES = {"01": "met-40081", "02": "met-45636", "03": "met-39919"}
 # Wider than this (width ÷ height), an image is shown as a scroll you move along.
 SCROLL_RATIO = 2.4
+# The home screen: a hanging scroll on the wall, and a few works to begin with
+# (painting and calligraphy, from the Tang to the Ming, from all three museums).
+HOME_HERO = "npm-1195"
+HOME_FEATURED = ("met-39901", "npm-14714", "npm-1194", "cma-149791")
 
 # A run of Chinese characters, allowing Chinese punctuation inside it.
 _HAN = "⺀-⿟々-〇㐀-䶿一-鿿豈-﫿"
@@ -236,15 +240,38 @@ def create_app(data_dir: Path | None = None, static_dir: Path | None = None) -> 
 
     @app.get("/")
     def home():
+        if "category" in request.args:  # the gallery used to be here; keep its old links working
+            return redirect(url_for("gallery", **request.args), 301)
+        collection = cache.get()
+        hero = collection.get(HOME_HERO) or next(iter(collection.works), None)
+        eras = [(era, len(works)) for era, works in collection.by_era()]
+        return render_template(
+            "home.html",
+            hero=hero,
+            hero_credit=credit(hero["museum"], g.lang, hero["title"]) if hero else "",
+            featured=[w for w in map(collection.get, HOME_FEATURED) if w and w is not hero],
+            eras=eras,
+            glyphs=periods.GLYPHS,
+            stats={
+                "works": len(collection.works),
+                "eras": len([era for era, _ in eras if era != "other"]),
+                "museums": len({w["museum"] for w in collection.works}),
+            },
+            museums=MUSEUMS,
+        )
+
+    @app.get("/gallery")
+    def gallery():
         category = request.args.get("category")
         if category not in CATEGORIES:
             category = None
-        collection = cache.get()
+        groups = cache.get().by_era(category)
         return render_template(
-            "index.html",
-            groups=collection.by_era(category),
+            "gallery.html",
+            groups=groups,
             category=category,
-            total=len(collection.works),
+            shown=sum(len(works) for _, works in groups),
+            glyphs=periods.GLYPHS,
             museums=MUSEUMS,
         )
 

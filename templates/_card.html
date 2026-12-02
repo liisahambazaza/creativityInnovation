@@ -1,0 +1,16 @@
+{# One work as a card: in the gallery, and among the works to begin with on the home screen.
+   A handscroll's card is twice as wide in the gallery (wide=True). #}
+{% macro card(work, museums, wide=True) -%}
+<li class="card{% if wide and work.format == 'handscroll' %} card--wide{% endif %}">
+  <a class="card-link" href="{{ url_for('work', work_id=work.id) }}">
+    <span class="card-image">
+      <img src="{{ url_for('static', filename=work.image.thumb) }}" alt="" loading="lazy">
+    </span>
+    <span class="card-text">
+      <span class="card-title">{{ show(work.title) }}</span>
+      <span class="card-meta">{{ show(work.artist) or t('unknown_artist') }}</span>
+      <span class="card-meta card-meta--small">{{ t('category_' + work.category) }} · {{ t('format_' + work.format) }} · {{ museums[work.museum].short[lang] }}</span>
+    </span>
+  </a>
+</li>
+{%- endmacro %}

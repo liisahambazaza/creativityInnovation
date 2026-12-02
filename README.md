@@ -2,7 +2,15 @@
 
 An introduction to Chinese painting and calligraphy, in Chinese and English.
 The site shows masterpieces from the open collections of three museums, grouped
-by dynasty. Each work page has:
+by dynasty.
+
+Visitors arrive on a **home screen**: a hanging scroll on the wall, a few works to begin
+with, the dynasties from the Tang to the Qing, how to look at Chinese painting, and why
+the site was made. When they arrive from elsewhere, a short **loading screen** comes
+first: a seal is stamped, then the screen unrolls away from right to left like a
+handscroll (briefly and without movement for visitors who ask for reduced motion, and
+never without JavaScript). The **gallery** lists every work by dynasty. The About page
+starts with why the site was made. Each work page has:
 
 - the image, with handscrolls unrolling from right to left as real ones do;
 - for a handscroll, its **parts in the order it is unrolled**: frontispiece, the work
@@ -25,8 +33,13 @@ make run      # http://127.0.0.1:8000
 make phone    # also open it from a phone on the same Wi-Fi
 ```
 
-Pages: `/` the gallery (`?category=painting` or `calligraphy`) · `/w/<id>` a work,
-e.g. `/w/npm-1195` · `/about` sources and licences · `/api/works` JSON.
+Pages: `/` the home screen · `/gallery` every work (`?category=painting` or
+`calligraphy`) · `/w/<id>` a work, e.g. `/w/npm-1195` · `/about` why the site was made,
+sources and licences · `/api/works` JSON. Old gallery links (`/?category=…`) redirect
+to `/gallery`.
+
+The painting on the home screen and the works to begin with are set at the top of
+`app.py` (`HOME_HERO`, `HOME_FEATURED`).
 
 ## Where the art comes from
 
@@ -98,9 +111,10 @@ make hooks    # run `make fast` before every git commit
 ```
 
 The browser tests use the Google Chrome already installed on this Mac. They run the
-axe checker on every page, check that nothing scrolls sideways on a phone, that
-handscrolls open at their right-hand end, step through a scroll's parts and drag it,
-and drive Read aloud with a stand-in voice.
+axe checker on every page, check that nothing scrolls sideways on a phone, that the
+loading screen shows on arrival and clears (and is skipped coming back, on a click,
+and without JavaScript), that handscrolls open at their right-hand end, step through
+a scroll's parts and drag it, and drive Read aloud with a stand-in voice.
 The importer tests run offline against saved copies of real museum responses in
 `tests/fixtures/`. GitHub Actions runs `make check` on every push.
 
@@ -108,11 +122,11 @@ The importer tests run offline against saved copies of real museum responses in
 
 | Path | What it holds |
 | --- | --- |
-| `app.py` | the web app (Flask): gallery, work pages, language choice, JSON API |
+| `app.py` | the web app (Flask): home screen, gallery, work pages, language choice, JSON API |
 | `kanjian/works.py` | loads and checks `data/works/*.json` |
 | `kanjian/importers/` | one importer per museum, plus the `search` / `add` / `refresh` command line |
 | `kanjian/museums.py` | the museums, their licences and credit lines |
 | `kanjian/periods.py` | dynasties, their dates, and how to recognise them in museum records |
 | `kanjian/i18n.py` | every piece of interface text, in Chinese and English |
-| `templates/`, `static/` | pages, stylesheet, script, images |
+| `templates/`, `static/` | pages, stylesheet, scripts (`boot.js` decides on the loading screen before the page is drawn; `kanjian.js` does the rest), images |
 | `tests/` | the collection, the importers, pages and API, translations, real-browser tests |

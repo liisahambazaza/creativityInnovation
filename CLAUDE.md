@@ -62,3 +62,5 @@ a frontispiece, a stretch of the painting or text, a colophon or a group of them
 - Images from the National Palace Museum, Taipei, come through its IIIF service; never
   automate its CAPTCHA download buttons. Nothing from the Palace Museum, Beijing, whose
   terms forbid reuse without written permission.
+- "Why I made this" on the About page (`about_why_*`) and its summary on the home screen
+  (`home_why_text`) speak in the site owner's own voice. Change them only when asked.

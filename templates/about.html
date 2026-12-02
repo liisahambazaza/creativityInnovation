@@ -1,9 +1,19 @@
 {% extends "base.html" %}
 {% block title %}{{ t('about_title') }} · {{ t('app_name_full') }}{% endblock %}
 {% block main %}
-<article class="prose">
+<article class="prose about">
   <h1>{{ t('about_title') }}</h1>
-  <p class="hero-lede">{{ t('about_intro') }}</p>
+  <p class="page-lede">{{ t('about_intro')|cjk }}</p>
+
+  <section class="about-why" id="why" aria-labelledby="why-h">
+    <h2 id="why-h">{{ t('about_why_heading') }}</h2>
+    <p>{{ t('about_why_1') }}</p>
+    <p>{{ t('about_why_2') }}</p>
+    <p>{{ t('about_why_3') }}</p>
+  </section>
+
+  <h2>{{ t('about_ai_heading') }}</h2>
+  <p>{{ t('about_ai_text') }}</p>
 
   <h2>{{ t('about_sources_heading') }}</h2>
   <p>{{ t('about_sources_text') }}</p>
@@ -12,9 +22,6 @@
     <li>{{ t('about_met') }}</li>
     <li>{{ t('about_cma') }}</li>
   </ul>
-
-  <h2>{{ t('about_ai_heading') }}</h2>
-  <p>{{ t('about_ai_text') }}</p>
 
   <h2>{{ t('about_beijing_heading') }}</h2>
   <p>{{ t('about_beijing_text') }}</p>

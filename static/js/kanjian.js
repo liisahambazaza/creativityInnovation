@@ -1,6 +1,7 @@
-/* Kànjiàn: handscroll viewer and read-aloud.
+/* Kànjiàn: loading screen, handscroll viewer and read-aloud.
 
-   Every page works without this script. It adds three things on a work page:
+   Every page works without this script. On the home screen it clears the loading
+   screen once the painting on the wall has loaded. On a work page it adds three things:
    - a handscroll opens at its right-hand end (where it starts) and can be dragged;
    - a handscroll's parts can be stepped through one at a time, right to left, the
      scroll moving to each part; dragging the scroll brings up the notes for the part
@@ -15,6 +16,35 @@
   var pageLang = root.getAttribute('data-lang') === 'zh' ? 'zh-CN' : 'en-US';
   var stringsEl = document.getElementById('kj-strings');
   var S = stringsEl ? JSON.parse(stringsEl.textContent) : {};
+  var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- loading screen (home screen only; boot.js decides to show it) ------ */
+  function clearLoader() {
+    var shortest = still ? 500 : 1700;   // ms from the start of the visit: long enough to be seen
+    var longest = 4000;                  // never wait longer than this for the painting
+    var leaving = still ? 250 : 950;     // how long the screen takes to unroll away
+    var art = document.querySelector('.home-hero-image');
+    var done = false;
+
+    function finish() {
+      if (done) { return; }
+      done = true;
+      root.classList.add('is-loaded');
+      window.setTimeout(function () { root.classList.remove('is-loading', 'is-loaded'); }, leaving);
+    }
+    function soon() { window.setTimeout(finish, Math.max(0, shortest - window.performance.now())); }
+
+    if (!art || art.complete) { soon(); } else {
+      art.addEventListener('load', soon);
+      art.addEventListener('error', soon);
+    }
+    window.setTimeout(finish, Math.max(0, longest - window.performance.now()));
+    // A click or a key skips it.
+    document.addEventListener('pointerdown', finish, { once: true });
+    document.addEventListener('keydown', finish, { once: true });
+  }
+
+  if (root.classList.contains('is-loading')) { clearLoader(); }
 
   /* ---------- handscroll viewer ---------------------------------------------- */
   function setUpScroll(frame) {
@@ -65,7 +95,7 @@
     var count = section.querySelector('.unroll-count');
     var nextButton = section.querySelector('[data-unroll="next"]');
     var prevButton = section.querySelector('[data-unroll="prev"]');
-    var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var smooth = !still;
     // Where each part lies: [start, end] in percent of the image width from its right edge.
     var spans = parts.map(function (li) {
       var at = (li.getAttribute('data-at') || '').split(' ').map(Number);

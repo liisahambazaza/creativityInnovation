@@ -121,7 +121,7 @@
       {% if view.previous %}<a class="work-nav-prev" href="{{ url_for('work', work_id=view.previous.id) }}" rel="prev"><span>{{ t('prev_work') }}</span> {{ show(view.previous.title) }}</a>{% endif %}
       {% if view.next %}<a class="work-nav-next" href="{{ url_for('work', work_id=view.next.id) }}" rel="next"><span>{{ t('next_work') }}</span> {{ show(view.next.title) }}</a>{% endif %}
     </nav>
-    <p class="back"><a href="{{ url_for('home') }}">{{ t('back_to_gallery') }}</a></p>
+    <p class="back"><a href="{{ url_for('gallery') }}">{{ t('back_to_gallery') }}</a></p>
   </div>
 </article>
 {% endblock %}

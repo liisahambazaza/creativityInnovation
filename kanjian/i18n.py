@@ -10,20 +10,57 @@ STRINGS: dict[str, dict[str, str]] = {
     # --- general
     "app_name_full": {"zh": "看见 Kànjiàn", "en": "Kànjiàn 看见"},
     "tagline": {
-        "zh": "中国书画入门：从唐代到明代的名作，一件一件慢慢看",
+        "zh": "中国书画入门：从唐代到清代的名作，一件一件慢慢看",
         "en": "An introduction to Chinese painting and calligraphy, one great work at a time",
     },
     "skip": {"zh": "跳到主要内容", "en": "Skip to main content"},
     "language": {"zh": "语言", "en": "Language"},
     "home": {"zh": "首页", "en": "home"},
     "main_nav": {"zh": "主导航", "en": "Main"},
-    "nav_gallery": {"zh": "作品", "en": "Works"},
-    "nav_about": {"zh": "关于本站", "en": "About"},
+    "nav_home": {"zh": "首页", "en": "Home"},
+    "nav_gallery": {"zh": "展厅", "en": "Gallery"},
+    "nav_about": {"zh": "关于", "en": "About"},
     "footer_note": {
         "zh": "原型版本。图像与馆方资料来自开放数据，导读文字由 AI 协助撰写，尚未经策展人审核。",
         "en": "Prototype. Images and museum records come from open data; the introductions were drafted with AI help and have not been reviewed by a curator.",
     },
+    # --- home screen
+    "home_kicker": {"zh": "中国书画入门", "en": "An introduction to Chinese painting and calligraphy"},
+    "home_tagline": {
+        "zh": "一次一件名作，慢慢学会看中国书画。",
+        "en": "Learn to look at Chinese painting and calligraphy, one masterpiece at a time.",
+    },
+    "home_lede": {
+        "zh": "这里的书画来自台北故宫、大都会艺术博物馆和克利夫兰艺术博物馆的开放馆藏。每件作品都有一篇 AI 协助撰写、对照出处核对过的简短导读；手卷可以像真正展开时那样一段一段地看；导读还可以朗读出来。",
+        "en": "Paintings and calligraphy from the open collections of the National Palace Museum in Taipei, the Metropolitan Museum of Art and the Cleveland Museum of Art. Each work has a short guide, drafted with AI and checked against its sources; handscrolls unroll part by part, the way they are meant to be read; and every guide can be read aloud.",
+    },
+    "home_enter": {"zh": "进入展厅", "en": "Enter the gallery"},
+    "home_why_link": {"zh": "我为什么做这个网站", "en": "Why I made this"},
+    "home_stats": {
+        "zh": "{works} 件作品 · {eras} 个朝代 · {museums} 家博物馆",
+        "en": "{works} works · {eras} dynasties · {museums} museums",
+    },
+    "home_start_heading": {"zh": "从这几件开始", "en": "Begin with these"},
+    "home_start_text": {
+        "zh": "不知道从哪里看起？可以先看看这几件。",
+        "en": "Not sure where to start? Try one of these.",
+    },
+    "home_eras_heading": {"zh": "按朝代看", "en": "Through the dynasties"},
+    "home_eras_text": {
+        "zh": "从唐到清，按时间先后排列。",
+        "en": "From the Tang to the Qing, in the order they were made.",
+    },
+    "home_why_heading": {"zh": "为什么做“看见”", "en": "Why Kànjiàn"},
+    "home_why_text": {
+        "zh": "我对 AI 怎样帮助人们欣赏艺术很感兴趣。在这里，导读由 AI 协助撰写，但每一句话都指回馆方记录、作品上的题跋或有名有姓的学者，你随时可以看到它从哪里来。",
+        "en": "I'm interested in how AI can help people appreciate art. Here it helps draft the guides, but every sentence points back to a museum record, an inscription or a named scholar, so you can always see where it came from.",
+    },
+    "home_why_more": {"zh": "读读我为什么做这个网站", "en": "Read why I made it"},
     # --- gallery
+    "gallery_title": {"zh": "展厅", "en": "The gallery"},
+    "gallery_jump": {"zh": "跳到朝代", "en": "Jump to a dynasty"},
+    "era_count": {"zh": "{n} 件作品", "en": "{n} works"},
+    "era_count_one": {"zh": "1 件作品", "en": "1 work"},
     "gallery_lede": {
         "zh": "这里收集了台北故宫、大都会艺术博物馆和克利夫兰艺术博物馆开放的书画名作。每件作品配有一段简短导读、几处值得细看的地方，以及馆方自己的说明。",
         "en": "Masterpieces of painting and calligraphy from the open collections of the National Palace Museum in Taipei, the Metropolitan Museum of Art and the Cleveland Museum of Art. Each comes with a short introduction, a few things to look for, and the museum's own notes.",
@@ -165,7 +202,8 @@ STRINGS: dict[str, dict[str, str]] = {
     "prev_work": {"zh": "上一件", "en": "Previous"},
     "next_work": {"zh": "下一件", "en": "Next"},
     "work_nav": {"zh": "其他作品", "en": "More works"},
-    "back_to_gallery": {"zh": "返回全部作品", "en": "Back to all works"},
+    "back_to_gallery": {"zh": "返回展厅", "en": "Back to the gallery"},
+    "go_home": {"zh": "回到首页", "en": "Go to the home page"},
     "read_aloud": {"zh": "朗读导读", "en": "Read aloud"},
     "stop_reading": {"zh": "停止朗读", "en": "Stop reading"},
     "no_speech": {
@@ -177,6 +215,19 @@ STRINGS: dict[str, dict[str, str]] = {
     "about_intro": {
         "zh": "看见（Kànjiàn）是一个原型，想让第一次接触中国书画的观众也能看懂、看进去。每件作品都配有一段简短导读和几处值得细看的地方，旁边就是馆方自己的说明。",
         "en": "Kànjiàn (看见, 'to see') is a prototype that helps people new to Chinese painting and calligraphy find their way into it. Each work has a short introduction and a few things to look for, alongside the museum's own notes.",
+    },
+    "about_why_heading": {"zh": "我为什么做这个网站", "en": "Why I made this"},
+    "about_why_1": {
+        "zh": "我做“看见”，是出于对一个问题的兴趣：AI 怎样融入我们欣赏艺术的方式，帮助我们更好地欣赏艺术？不是替我们去看，也不是取代那些毕生研究这些作品的策展人和学者，而是做一个耐心的向导，让更多人愿意放慢脚步，真正看进去。",
+        "en": "I made Kànjiàn out of an interest in how AI can be woven into the way we experience art, to help people appreciate it more. Not by looking for us, and not by replacing the curators and scholars who have spent their lives with these works, but as a patient guide that helps more people slow down and really see.",
+    },
+    "about_why_2": {
+        "zh": "中国书画并不容易入门。手卷要一段一段地展开来看；卷上的印章和题跋，是几百年来收藏和欣赏过它的人留下的痕迹；而关于每件作品的知识，散落在馆方记录、图录和学术著作里，而且往往只有一种语言。AI 擅长搜集和讲解，所以在这里，它协助撰写中英文导读、手卷的逐段说明和图像描述，每一篇导读都可以朗读出来。",
+        "en": "Chinese painting and calligraphy can be hard to step into. A handscroll is meant to be unrolled a little at a time; the seals and inscriptions on it are traces of the people who owned and admired it over the centuries; and what has been written about each work is spread across museum records, catalogues and scholarship, often in only one language. AI is good at gathering and explaining, so here it helps draft the introductions, the notes for each part of a handscroll and the image descriptions, in Chinese and English, and every guide can be read aloud.",
+    },
+    "about_why_3": {
+        "zh": "但 AI 也会一本正经地出错。所以它写的每一句话都必须注明出处（馆方记录、作品上的题跋、有名有姓的学者），并在放上网站之前对照出处核对；核对不了的就删掉。在策展人或研究者审核之前，这些文字会一直标明是 AI 协助撰写的。用 AI 打开一扇门，同时诚实地交代它的知识从哪里来，这正是这个项目想探索的。",
+        "en": "But AI can also be confidently wrong. So every sentence it drafts must cite a source (a museum record, an inscription on the work, a named scholar) and is checked against that source before it appears here; anything that cannot be checked is cut. Until a curator or scholar has reviewed them, the texts stay labelled as AI-drafted. AI that opens the door while staying honest about where its knowledge comes from: that is what this project sets out to explore.",
     },
     "about_sources_heading": {"zh": "图像和资料从哪里来", "en": "Where the images and records come from"},
     "about_sources_text": {

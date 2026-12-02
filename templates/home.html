@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block html_attrs %} data-loader{% endblock %}
+
+{# The loading screen: a seal is stamped, a line is drawn, then the screen unrolls from
+   right to left like a handscroll. Only shown when a visitor arrives (static/js/boot.js);
+   without the script it never appears. #}
+{% block loader %}
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-seal" viewBox="0 0 80 148" width="80" height="148" focusable="false">
+      <defs>
+        <filter id="seal-ink" x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="grain"/>
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="seal-cut">
+          <rect width="80" height="148" fill="#fff"/>
+          <text x="40" y="40" fill="#000">看</text>
+          <text x="40" y="108" fill="#000">见</text>
+        </mask>
+      </defs>
+      <g filter="url(#seal-ink)">
+        <rect x="5" y="5" width="70" height="138" rx="5" fill="currentColor" mask="url(#seal-cut)"/>
+      </g>
+    </svg>
+    <span class="loader-rule"></span>
+    <span class="loader-name">Kànjiàn</span>
+    <span class="loader-tagline">{{ t('home_kicker') }}</span>
+  </div>
+  <span class="loader-rod"></span>
+</div>
+{% endblock %}
+
+{% block main %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-text">
+    <p class="home-kicker">{{ t('home_kicker') }}</p>
+    <h1 class="home-title" id="home-title"><span lang="zh">看见</span> <span class="home-title-en">Kànjiàn</span></h1>
+    <p class="home-tagline">{{ t('home_tagline') }}</p>
+    <p class="home-lede">{{ t('home_lede') }}</p>
+    <p class="home-actions">
+      <a class="button button--ink" href="{{ url_for('gallery') }}">{{ t('home_enter') }} <span aria-hidden="true">→</span></a>
+      <a class="button" href="{{ url_for('about') }}#why">{{ t('home_why_link') }}</a>
+    </p>
+    {% if stats.works %}<p class="home-stats">{{ t('home_stats', **stats) }}</p>{% endif %}
+  </div>
+  {% if hero %}
+  <figure class="home-hero-art">
+    <div class="home-hero-mount">
+      <img class="home-hero-image" src="{{ url_for('static', filename=hero.image.src) }}"
+           alt="{{ hero.alt[lang] or show(hero.title)|striptags }}"
+           width="{{ hero.image.width }}" height="{{ hero.image.height }}" fetchpriority="high">
+    </div>
+    <figcaption class="home-hero-caption">
+      <a href="{{ url_for('work', work_id=hero.id) }}">{{ show(hero.title) }}</a>
+      <span>{{ show(hero.artist) or t('unknown_artist') }} · {{ t('era_' + hero.era) }}</span>
+      <span class="home-hero-credit">{{ hero_credit }}</span>
+    </figcaption>
+  </figure>
+  {% endif %}
+</section>
+
+{% if featured %}
+<section class="home-section" aria-labelledby="start-h">
+  <div class="section-head">
+    <h2 id="start-h">{{ t('home_start_heading') }}</h2>
+    <p>{{ t('home_start_text') }}</p>
+  </div>
+  <ul class="cards cards--row">
+    {% for work in featured %}{{ card(work, museums, wide=False) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if eras %}
+<section class="home-section" aria-labelledby="eras-h">
+  <div class="section-head">
+    <h2 id="eras-h">{{ t('home_eras_heading') }}</h2>
+    <p>{{ t('home_eras_text') }}</p>
+  </div>
+  <ol class="era-tiles">
+    {% for era, count in eras %}
+    <li class="era-tile">
+      <span class="era-glyph" lang="zh" aria-hidden="true">{{ glyphs[era] }}</span>
+      <h3><a href="{{ url_for('gallery') }}#era-{{ era }}">{{ t('era_' + era) }}</a></h3>
+      <p class="era-tile-dates">{{ t('era_dates_' + era) }}</p>
+      <p class="era-tile-intro">{{ t('era_intro_' + era) }}</p>
+      <p class="era-tile-count">{{ t('era_count_one') if count == 1 else t('era_count', n=count) }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section class="home-section" aria-labelledby="look-h">
+  <div class="section-head">
+    <h2 id="look-h">{{ t('how_to_read_heading') }}</h2>
+  </div>
+  <ul class="look-tips">
+    <li><span class="look-glyph" lang="zh" aria-hidden="true">卷</span><p>{{ t('how_to_read_scrolls') }}</p></li>
+    <li><span class="look-glyph" lang="zh" aria-hidden="true">印</span><p>{{ t('how_to_read_seals') }}</p></li>
+    <li><span class="look-glyph" lang="zh" aria-hidden="true">笔</span><p>{{ t('how_to_read_brush') }}</p></li>
+  </ul>
+</section>
+
+<section class="home-section home-why" aria-labelledby="why-h">
+  <div class="section-head">
+    <h2 id="why-h">{{ t('home_why_heading') }}</h2>
+  </div>
+  <div class="home-why-body">
+    <p class="home-why-text">{{ t('home_why_text') }}</p>
+    <p><a class="more-link" href="{{ url_for('about') }}#why">{{ t('home_why_more') }} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+{% endblock %}

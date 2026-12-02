@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block title %}{{ t('gallery_title') }} · {{ t('app_name_full') }}{% endblock %}
+{% block main %}
+<header class="page-head">
+  <h1>{{ t('gallery_title') }}</h1>
+  <p class="page-lede">{{ t('gallery_lede') }}</p>
+</header>
+
+<div class="gallery-bar">
+  <nav class="filters" aria-label="{{ t('filter_label') }}">
+    <ul>
+      <li><a href="{{ url_for('gallery') }}"{% if not category %} aria-current="true"{% endif %}>{{ t('filter_all') }}</a></li>
+      <li><a href="{{ url_for('gallery', category='painting') }}"{% if category == 'painting' %} aria-current="true"{% endif %}>{{ t('filter_painting') }}</a></li>
+      <li><a href="{{ url_for('gallery', category='calligraphy') }}"{% if category == 'calligraphy' %} aria-current="true"{% endif %}>{{ t('filter_calligraphy') }}</a></li>
+    </ul>
+  </nav>
+  <p class="filters-count">{{ t('works_count', n=shown) }}</p>
+  {% if groups|length > 1 %}
+  <nav class="era-jump" aria-label="{{ t('gallery_jump') }}">
+    <ul>
+      {% for era, works in groups %}<li><a href="#era-{{ era }}">{{ t('era_' + era) }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+
+{% for era, works in groups %}
+<section class="era" aria-labelledby="era-{{ era }}">
+  <header class="era-header">
+    <span class="era-glyph" lang="zh" aria-hidden="true">{{ glyphs[era] }}</span>
+    <div>
+      <h2 id="era-{{ era }}">{{ t('era_' + era) }} <span class="era-dates">{{ t('era_dates_' + era) }}</span></h2>
+      <p class="era-intro">{{ t('era_intro_' + era) }}</p>
+    </div>
+  </header>
+  <ul class="cards">
+    {% for work in works %}{{ card(work, museums) }}{% endfor %}
+  </ul>
+</section>
+{% else %}
+<p class="empty">{{ t('none_in_filter') }}</p>
+{% endfor %}
+{% endblock %}
