@@ -1,11 +1,12 @@
 PY := .venv/bin/python
 
-.PHONY: help setup run phone check fast collection search add refresh test fix hooks
+.PHONY: help setup run phone site check fast collection search add refresh test fix hooks
 
 help:
 	@echo "make setup                        install everything into .venv"
 	@echo "make run                          start the site on this computer:  http://127.0.0.1:8000"
 	@echo "make phone                        start it so phones on the same Wi-Fi can open it"
+	@echo "make site                         build it as GitHub Pages serves it, and preview that"
 	@echo "make check                        run every check (style, collection, all tests)"
 	@echo "make fast                         the same, without the browser tests"
 	@echo "make collection                   list the works and anything missing from them"
@@ -24,6 +25,12 @@ run:
 
 phone:
 	$(PY) app.py --lan
+
+# The path GitHub Pages serves this repository's site from.
+SITE_BASE ?= /creativityInnovation/
+
+site:
+	$(PY) scripts/build_site.py --base $(SITE_BASE) --serve
 
 check:
 	$(PY) scripts/check.py

@@ -627,6 +627,11 @@ html[lang="zh-CN"] .home-kicker { font-size: 1rem; letter-spacing: 0.4em; }
 .prose .page-lede { margin-bottom: 1rem; }
 .prose .home-actions { margin-top: 2rem; }
 
+/* The front door of the site built for GitHub Pages: it moves on to a language at once,
+   so it is seen only without scripts, and then only for a moment. */
+.front-door { display: grid; place-content: center; justify-items: center; min-height: 100svh; padding-top: 0; text-align: center; }
+.front-door .home-actions { margin-bottom: 0; }
+
 /* "Why I made this", set apart near the top of the About page. */
 .about-why {
   position: relative;

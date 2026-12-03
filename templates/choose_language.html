@@ -1,0 +1,30 @@
+<!doctype html>
+{#- The front door of the site built as plain files (scripts/build_site.py). A static host
+    cannot pick the language from the browser as the app does, so this page does it:
+    static/js/choose-language.js goes on to the Chinese or English pages before anything
+    is drawn. Without scripts, the refresh goes to the app's own default (x-default). #}
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>看见 Kànjiàn</title>
+  <meta name="description" content="{{ t('tagline') }}">
+  <link rel="alternate" hreflang="zh" href="{{ url_for('home', lang='zh') }}">
+  <link rel="alternate" hreflang="en" href="{{ url_for('home', lang='en') }}">
+  <link rel="alternate" hreflang="x-default" href="{{ url_for('home', lang=lang) }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/kanjian.css') }}">
+  <script src="{{ url_for('static', filename='js/choose-language.js') }}"></script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ url_for('home', lang=lang) }}"></noscript>
+</head>
+<body>
+  <main class="prose front-door">
+    <h1><span class="brand-seal" aria-hidden="true">见</span> <span lang="zh">看见</span> Kànjiàn</h1>
+    <p class="home-actions">
+      <a class="button button--ink" href="{{ url_for('home', lang='zh') }}" lang="zh" hreflang="zh">中文</a>
+      <a class="button" href="{{ url_for('home', lang='en') }}" lang="en" hreflang="en">English</a>
+    </p>
+  </main>
+</body>
+</html>

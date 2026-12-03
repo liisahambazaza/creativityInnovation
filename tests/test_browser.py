@@ -8,11 +8,13 @@ script says so, and CI installs a browser so they always run there.
 
 from __future__ import annotations
 
+import re
 import threading
 
 import pytest
 from werkzeug.serving import make_server
 
+from kanjian import i18n
 from tests.conftest import ROOT
 
 pytestmark = pytest.mark.browser
@@ -94,13 +96,14 @@ def browser():
 def make_page(browser):
     contexts = []
 
-    def make(lang="en", width=390, script=True, init: list[str] | None = None, still=False):
+    def make(lang="en", width=390, script=True, init: list[str] | None = None, still=False, csp=False):
         ctx = browser.new_context(
             viewport={"width": width, "height": 844},
             locale="en-US" if lang == "en" else "zh-CN",
             java_script_enabled=script,
             reduced_motion="reduce" if still else "no-preference",
-            bypass_csp=True,  # only so axe can be injected; the app itself never needs it
+            # Set aside only so axe can be injected; csp=True keeps it, to show nothing breaks it.
+            bypass_csp=not csp,
         )
         contexts.append(ctx)
         page = ctx.new_page()
@@ -131,8 +134,9 @@ def make_page(browser):
 
 
 def settle(page):
-    """Wait for the home screen's loading screen, if it is showing, to clear."""
-    page.wait_for_function(f"!{LOADING}", timeout=8_000)
+    """Wait for the home screen's loading screen, if it is showing, to clear. (Waiting on a
+    selector, not a script, works under the page's own Content-Security-Policy too.)"""
+    page.locator("html:not(.is-loading)").wait_for(state="attached", timeout=8_000)
 
 
 # --- page quality and layout ---------------------------------------------------------
@@ -369,3 +373,76 @@ def test_browser_without_speech_says_so(make_page, base_url):
     page.goto(f"{base_url}/w/npm-1195")
     page.click("#btn-read")
     assert "cannot read aloud" in page.inner_text("#read-status")
+
+
+# --- the site built as plain files, as GitHub Pages serves it ------------------------------
+
+SITE_BASE = "/creativityInnovation/"
+
+
+@pytest.fixture(scope="module")
+def built_site(tmp_path_factory):
+    from scripts.build_site import build, preview_server
+
+    out = tmp_path_factory.mktemp("site")
+    build(out, SITE_BASE)
+    server = preview_server(out, SITE_BASE, port=0, quiet=True)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{server.server_port}{SITE_BASE}"
+    server.shutdown()
+
+
+@pytest.mark.parametrize("lang", ["en", "zh"])
+def test_built_site_opens_in_the_browsers_language_with_the_loading_screen(make_page, built_site, lang):
+    page = make_page(lang, width=1280, csp=True)
+    page.goto(built_site, wait_until="commit")
+    page.wait_for_url(f"{built_site}{lang}/", wait_until="domcontentloaded")
+    assert page.evaluate(LOADING)
+    settle(page)
+    assert page.locator(".home-title").is_visible()
+    assert page.errors == []
+
+
+def test_built_site_without_javascript_opens_in_chinese(make_page, built_site):
+    page = make_page("en", script=False)
+    page.goto(built_site)
+    page.wait_for_url(f"{built_site}zh/")
+    assert page.locator(".home-title").is_visible()
+
+
+def test_built_site_works_like_the_app(make_page, built_site):
+    page = make_page("en", width=1280, csp=True)
+    page.goto(f"{built_site}en/")
+    settle(page)
+    page.click(".site-nav a[href$='/en/gallery/']")
+    page.click(".filters a[href$='/en/gallery/calligraphy/']")
+    page.wait_for_url(f"{built_site}en/gallery/calligraphy/")
+    assert page.locator("li.card").count() < len(list((ROOT / "data" / "works").glob("*.json")))
+    page.click(".card-link >> nth=0")
+    page.wait_for_url(re.compile(r".*/en/w/[a-z]+-\d+/$"))
+    work = page.url
+    assert page.evaluate("document.querySelector('.viewer-image').decode().then(() => 1)") == 1
+    page.click(".lang-switch a[lang='zh']")
+    page.wait_for_url(work.replace("/en/", "/zh/"))
+    page.click(".site-nav a[href$='/zh/']")
+    page.wait_for_url(f"{built_site}zh/")
+    assert not page.evaluate(LOADING)  # back from another page of the site
+    assert page.errors == []  # nothing broken, and nothing the page's own policy refused
+
+
+def test_built_site_greets_visitors_from_other_sites_at_the_same_address(make_page, built_site):
+    # On GitHub Pages, an account's sites share one address: name.github.io/<site>/.
+    page = make_page("en", width=1280)
+    page.goto(built_site.replace(SITE_BASE, "/another-site/"))
+    page.evaluate("url => { window.location.href = url; }", f"{built_site}en/")
+    page.wait_for_url(f"{built_site}en/", wait_until="domcontentloaded")
+    assert page.evaluate(LOADING)
+
+
+def test_built_site_answers_a_wrong_address_with_its_own_page(make_page, built_site):
+    page = make_page("en", csp=True)
+    response = page.goto(f"{built_site}en/w/nope/")
+    assert response.status == 404
+    assert page.locator("h1").inner_text() == i18n.t("not_found_title", "zh")
+    assert page.errors == []

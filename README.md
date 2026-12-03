@@ -41,6 +41,24 @@ to `/gallery`.
 The painting on the home screen and the works to begin with are set at the top of
 `app.py` (`HOME_HERO`, `HOME_FEATURED`).
 
+## Online, for demos
+
+The site is on GitHub Pages: **https://liisahambazaza.github.io/creativityInnovation/**.
+Every push to `main` that passes all the checks publishes it again (the `site` job in
+`.github/workflows/check.yml`).
+
+GitHub Pages serves only plain files, so `scripts/build_site.py` has the app write out
+every page: each one twice, in Chinese under `zh/` and in English under `en/`, with the
+gallery's filters as pages of their own (`gallery/painting/`). The front door picks the
+language from the browser as the app does, with a few lines of script
+(`static/js/choose-language.js`; without scripts it opens in Chinese, the app's
+default). The app's security headers go into each page as `<meta>` tags. The JSON API
+is only in the app.
+
+```sh
+make site     # build it as GitHub Pages serves it, and preview it: http://127.0.0.1:8001/creativityInnovation/
+```
+
 ## Where the art comes from
 
 | Museum | How | Licence |
@@ -114,7 +132,10 @@ The browser tests use the Google Chrome already installed on this Mac. They run 
 axe checker on every page, check that nothing scrolls sideways on a phone, that the
 loading screen shows on arrival and clears (and is skipped coming back, on a click,
 and without JavaScript), that handscrolls open at their right-hand end, step through
-a scroll's parts and drag it, and drive Read aloud with a stand-in voice.
+a scroll's parts and drag it, and drive Read aloud with a stand-in voice. They also
+open the site built for GitHub Pages, check that it picks the browser's language and
+links up like the app, and that nothing breaks its security policy; the other tests
+check every link and page it builds.
 The importer tests run offline against saved copies of real museum responses in
 `tests/fixtures/`. GitHub Actions runs `make check` on every push.
 
@@ -128,5 +149,6 @@ The importer tests run offline against saved copies of real museum responses in
 | `kanjian/museums.py` | the museums, their licences and credit lines |
 | `kanjian/periods.py` | dynasties, their dates, and how to recognise them in museum records |
 | `kanjian/i18n.py` | every piece of interface text, in Chinese and English |
-| `templates/`, `static/` | pages, stylesheet, scripts (`boot.js` decides on the loading screen before the page is drawn; `kanjian.js` does the rest), images |
+| `templates/`, `static/` | pages, stylesheet, scripts (`boot.js` decides on the loading screen before the page is drawn; `kanjian.js` does the rest; `choose-language.js` is the GitHub Pages front door), images |
+| `scripts/` | `check.py` runs every check, `build_site.py` builds the site for GitHub Pages, `stitch_scroll.py` joins a scroll's section photographs |
 | `tests/` | the collection, the importers, pages and API, translations, real-browser tests |
